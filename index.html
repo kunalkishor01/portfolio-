@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kunal Kishor — AI Evaluation & Test Automation Engineer</title>
+<meta name="claude:search" content="Personal portfolio website for Kunal Kishor, an AI evaluation and test automation engineer in Gurgaon, India. A single-page minimal editorial site with a large serif headline, about, experience timeline, selected work cards, skills, education and contact sections. Warm off-white theme with a dark mode toggle and a live IST clock in the footer.">
+<meta name="description" content="Kunal Kishor is an AI evaluation and test automation engineer in Gurgaon, India. He builds the benchmark tasks, deterministic test suites and reproducible environments that make AI systems more reliable.">
+<meta name="author" content="Kunal Kishor">
+<meta name="theme-color" content="#f4f1ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131210" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://kunalkishor.dev/">
+
+<!-- Open Graph / Twitter. Replace og:url and og:image with absolute URLs after deploying. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kunal Kishor">
+<meta property="og:title" content="Kunal Kishor — I make AI systems more reliable">
+<meta property="og:description" content="AI evaluation & test automation engineer. 350+ approved benchmark tasks, deterministic Python test suites, reproducible Docker environments. Gurgaon, India. Available for work.">
+<meta property="og:url" content="https://kunalkishor.dev/">
+<meta property="og:image" content="https://kunalkishor.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kunal Kishor — AI Evaluation & Test Automation Engineer, Gurgaon, India">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kunal Kishor — I make AI systems more reliable">
+<meta name="twitter:description" content="AI evaluation & test automation engineer. 350+ approved benchmark tasks, deterministic test suites, reproducible environments.">
+<meta name="twitter:image" content="https://kunalkishor.dev/og.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4482a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,Times New Roman,serif' font-size='40' fill='%23f6f1ea'%3EK%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+
+<script>
+  // Apply saved theme before first paint to avoid a flash.
+  (function () {
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+
+<style>
+  :root {
+    --bg: #f4f1ec;
+    --bg-elev: #faf8f4;
+    --ink: #161513;
+    --ink-2: #4e4a44;
+    --ink-3: #8a847b;
+    --line: #dcd6cc;
+    --line-strong: #b9b1a4;
+    --accent: #b4482a;
+    --accent-ink: #f6f1ea;
+    --ok: #3f7d4e;
+    --selection: #b4482a;
+
+    --serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem;
+    --s-6: 2rem; --s-7: 3rem; --s-8: 4rem; --s-9: 6rem; --s-10: 9rem;
+
+    --max: 1160px;
+    --gutter: clamp(1.25rem, 5vw, 4rem);
+    --ease: cubic-bezier(.2, .7, .2, 1);
+    --dur: 700ms;
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    --bg: #131210;
+    --bg-elev: #1a1917;
+    --ink: #ece7df;
+    --ink-2: #b3ada3;
+    --ink-3: #78726a;
+    --line: #2a2825;
+    --line-strong: #3f3c37;
+    --accent: #e2875f;
+    --accent-ink: #171412;
+    --ok: #6fbf7f;
+    --selection: #e2875f;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #131210; --bg-elev: #1a1917; --ink: #ece7df; --ink-2: #b3ada3; --ink-3: #78726a;
+      --line: #2a2825; --line-strong: #3f3c37; --accent: #e2875f; --accent-ink: #171412;
+      --ok: #6fbf7f; --selection: #e2875f; color-scheme: dark;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color .4s var(--ease), color .4s var(--ease);
+  }
+  ::selection { background: var(--selection); color: var(--accent-ink); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+  a { color: inherit; text-decoration: none; }
+  p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  h1, h2, h3 { margin: 0; font-weight: 400; }
+
+  .skip {
+    position: absolute; left: var(--s-4); top: -100px;
+    background: var(--ink); color: var(--bg); padding: .5rem .75rem; font-size: .875rem; z-index: 100;
+  }
+  .skip:focus { top: var(--s-4); }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
+
+  /* ---------- type scale ---------- */
+  .serif { font-family: var(--serif); }
+  .mono {
+    font-family: var(--mono);
+    font-size: .75rem;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .display {
+    font-family: var(--serif);
+    font-size: clamp(3.25rem, 11vw, 9rem);
+    line-height: .92;
+    letter-spacing: -.02em;
+  }
+  .lede {
+    font-family: var(--serif);
+    font-size: clamp(1.75rem, 3.6vw, 3rem);
+    line-height: 1.12;
+    letter-spacing: -.01em;
+  }
+  em { font-style: italic; color: var(--accent); }
+
+  /* ---------- link underline ---------- */
+  .u {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    transition: background-size .45s var(--ease), color .3s var(--ease);
+    padding-bottom: 1px;
+  }
+  .u:hover { background-size: 0% 1px; background-position: 100% 100%; }
+  .u-rev {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+    transition: background-size .45s var(--ease), color .3s var(--ease);
+    padding-bottom: 1px;
+  }
+  .u-rev:hover, .u-rev:focus-visible { background-size: 100% 1px; background-position: 0 100%; }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s var(--ease), background-color .4s var(--ease);
+  }
+  .nav.scrolled { border-bottom-color: var(--line); }
+  .nav .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .brand { font-family: var(--serif); font-size: 1.375rem; letter-spacing: -.01em; }
+  .brand span { color: var(--accent); }
+  .nav ul { display: flex; gap: var(--s-6); align-items: center; }
+  .nav li a.mono { color: var(--ink-2); transition: color .3s var(--ease); }
+  .nav li a.mono:hover { color: var(--ink); }
+  .theme {
+    appearance: none; border: 1px solid var(--line-strong); background: transparent; color: var(--ink-2);
+    font-family: var(--mono); font-size: .75rem; letter-spacing: .04em; text-transform: uppercase;
+    padding: .4rem .7rem; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: .5rem;
+    transition: border-color .3s var(--ease), color .3s var(--ease), background-color .3s var(--ease);
+  }
+  .theme:hover { border-color: var(--ink); color: var(--ink); }
+  .theme .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--ink);
+    box-shadow: inset -3px -2px 0 0 var(--bg);
+    transition: box-shadow .4s var(--ease), background-color .4s var(--ease);
+  }
+  [data-theme="dark"] .theme .dot { box-shadow: inset 0 0 0 0 var(--bg); background: var(--accent); }
+  @media (max-width: 720px) { .nav ul li:not(:last-child) { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero { padding-block: clamp(5rem, 14vh, 9rem) clamp(4rem, 10vh, 7rem); }
+  .hero .meta {
+    display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); align-items: center;
+    margin-bottom: var(--s-7);
+  }
+  .status { display: inline-flex; align-items: center; gap: .55rem; }
+  .status i {
+    position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block;
+  }
+  .status i::after {
+    content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--ok);
+    opacity: .7; animation: ping 2.4s var(--ease) infinite;
+  }
+  @keyframes ping { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.8); opacity: 0; } }
+  .hero h1 { margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+  .hero h1 .line { display: block; }
+  .hero .grid {
+    display: grid; grid-template-columns: 1fr; gap: var(--s-6);
+  }
+  @media (min-width: 880px) {
+    .hero .grid { grid-template-columns: 7fr 5fr; gap: var(--s-8); align-items: end; }
+  }
+  .hero .sub { color: var(--ink-2); max-width: 44ch; font-size: 1.0625rem; }
+  .hero .facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-5) var(--s-6); }
+  .fact strong { display: block; font-family: var(--serif); font-size: 2rem; line-height: 1; letter-spacing: -.01em; font-weight: 400; margin-bottom: .35rem; }
+  .fact .mono { display: block; }
+
+  /* ---------- sections ---------- */
+  .section { padding-block: clamp(4.5rem, 10vw, 8rem); border-top: 1px solid var(--line); }
+  .section-grid { display: grid; grid-template-columns: 1fr; gap: var(--s-6); }
+  @media (min-width: 880px) {
+    .section-grid { grid-template-columns: 3fr 9fr; gap: var(--s-8); }
+    .section-head { position: sticky; top: 96px; align-self: start; }
+  }
+  .section-head .mono { display: block; margin-bottom: var(--s-3); }
+  .section-head h2 { font-family: var(--serif); font-size: 2rem; line-height: 1.05; letter-spacing: -.01em; }
+
+  /* about */
+  .about p { font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.45; color: var(--ink); max-width: 36em; letter-spacing: -.005em; }
+  .about p + p { margin-top: var(--s-5); }
+  .about .note { margin-top: var(--s-6); color: var(--ink-2); font-size: 1rem; max-width: 56ch; }
+
+  /* experience */
+  .xp { border-top: 1px solid var(--line); }
+  .xp li { display: grid; grid-template-columns: 1fr; gap: var(--s-3); padding-block: var(--s-6); border-bottom: 1px solid var(--line); }
+  @media (min-width: 720px) { .xp li { grid-template-columns: 11rem 1fr; gap: var(--s-6); } }
+  .xp .when { display: flex; flex-direction: column; gap: .3rem; }
+  .xp .role { font-family: var(--serif); font-size: 1.625rem; line-height: 1.15; letter-spacing: -.01em; }
+  .xp .co { color: var(--ink-2); margin-top: .25rem; }
+  .xp .co span { color: var(--ink-3); }
+  .xp ul { margin-top: var(--s-4); display: grid; gap: .6rem; max-width: 62ch; }
+  .xp ul li { display: block; padding: 0; border: 0; color: var(--ink-2); position: relative; padding-left: 1.25rem; }
+  .xp ul li::before { content: ""; position: absolute; left: 0; top: .78em; width: .5rem; height: 1px; background: var(--ink-3); }
+  .xp .now { color: var(--accent); }
+
+  /* work */
+  .cards { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  @media (min-width: 720px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .card {
+    position: relative; display: flex; flex-direction: column; gap: var(--s-4);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: transparent;
+    transition: background-color .4s var(--ease);
+  }
+  .card:hover { background: var(--bg-elev); }
+  .card .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .card .num { color: var(--ink-3); }
+  .card .count { font-family: var(--serif); font-size: 1.125rem; color: var(--accent); letter-spacing: -.01em; }
+  .card h3 { font-family: var(--serif); font-size: 1.75rem; line-height: 1.1; letter-spacing: -.01em; }
+  .card p { color: var(--ink-2); font-size: 1rem; max-width: 46ch; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: var(--s-2); }
+  .tags span {
+    font-family: var(--mono); font-size: .6875rem; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ink-2); border: 1px solid var(--line-strong); padding: .3rem .55rem; border-radius: 999px;
+    transition: border-color .3s var(--ease), color .3s var(--ease);
+  }
+  .card:hover .tags span { border-color: var(--ink-3); }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); }
+  @media (min-width: 720px) { .skills { grid-template-columns: 1fr 1fr; column-gap: var(--s-8); } }
+  .skill { padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+  .skill .mono { display: block; margin-bottom: var(--s-3); }
+  .skill ul { display: flex; flex-wrap: wrap; gap: .35rem .9rem; }
+  .skill ul li { color: var(--ink); font-size: 1rem; }
+  .skill ul li + li::before { content: "·"; color: var(--ink-3); margin-right: .9rem; }
+  .skill.minor ul li { color: var(--ink-2); }
+
+  /* education */
+  .edu { display: grid; grid-template-columns: 1fr; gap: var(--s-5); }
+  @media (min-width: 720px) { .edu { grid-template-columns: 1fr 1fr; gap: var(--s-8); } }
+  .edu h3 { font-family: var(--serif); font-size: 1.375rem; line-height: 1.2; letter-spacing: -.01em; }
+  .edu .row { padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+  .edu .row:first-of-type { border-top: 1px solid var(--line); }
+  .edu .row p { color: var(--ink-2); font-size: .9375rem; margin-top: .25rem; }
+  .edu .mono { display: block; margin-top: .4rem; }
+
+  /* contact */
+  .contact h2.lede { max-width: 20ch; }
+  .contact .email {
+    display: inline-block; font-family: var(--serif);
+    font-size: clamp(1.5rem, 4vw, 3rem); letter-spacing: -.01em; line-height: 1.1;
+    margin-top: var(--s-6);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-7); }
+  .btn {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-family: var(--mono); font-size: .75rem; letter-spacing: .04em; text-transform: uppercase;
+    padding: .9rem 1.25rem; border-radius: 999px; border: 1px solid var(--ink);
+    color: var(--ink); background: transparent;
+    transition: background-color .35s var(--ease), color .35s var(--ease), transform .35s var(--ease), border-color .35s var(--ease);
+  }
+  .btn:hover { background: var(--ink); color: var(--bg); transform: translateY(-1px); }
+  .btn.primary { background: var(--ink); color: var(--bg); }
+  .btn.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn .arr { display: inline-block; transition: transform .35s var(--ease); }
+  .btn:hover .arr { transform: translate(2px, -2px); }
+  .contact .aside { color: var(--ink-2); max-width: 46ch; }
+
+  /* footer */
+  footer { border-top: 1px solid var(--line); padding-block: var(--s-6); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); justify-content: space-between; align-items: center; }
+  footer .mono { color: var(--ink-3); }
+  footer .time { font-variant-numeric: tabular-nums; }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal[data-delay="1"] { transition-delay: 90ms; }
+  .reveal[data-delay="2"] { transition-delay: 180ms; }
+  .reveal[data-delay="3"] { transition-delay: 270ms; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .status i::after { animation: none; }
+    * { transition-duration: 0s !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Kunal Kishor — back to top">Kunal Kishor<span>.</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a class="mono u-rev" href="#about">About</a></li>
+        <li><a class="mono u-rev" href="#experience">Experience</a></li>
+        <li><a class="mono u-rev" href="#work">Work</a></li>
+        <li><a class="mono u-rev" href="#contact">Contact</a></li>
+        <li><button class="theme" id="theme" type="button" aria-pressed="false" aria-label="Toggle dark mode"><span class="dot" aria-hidden="true"></span><span id="theme-label">Dark</span></button></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 1. Hero -->
+  <section class="hero wrap" id="top" aria-label="Introduction">
+    <div class="meta reveal">
+      <span class="mono">Gurgaon, India</span>
+      <span class="mono status"><i aria-hidden="true"></i>Available for work</span>
+      <span class="mono">AI Evaluation · QA / SDET · Python</span>
+    </div>
+    <h1 class="display reveal" data-delay="1">
+      <span class="line">I make AI systems</span>
+      <span class="line"><em>more reliable.</em></span>
+    </h1>
+    <div class="grid">
+      <p class="sub reveal" data-delay="2">I'm Kunal Kishor, an AI evaluation and test automation engineer. I build the benchmark tasks, deterministic test suites and reproducible environments that measure how well AI agents solve real Linux and software-engineering problems.</p>
+      <div class="facts reveal" data-delay="3">
+        <div class="fact"><strong>350+</strong><span class="mono">Approved eval tasks</span></div>
+        <div class="fact"><strong>~1.5 yrs</strong><span class="mono">Shipping benchmarks</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. About -->
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap section-grid">
+      <div class="section-head reveal">
+        <span class="mono">01 — About</span>
+        <h2 id="about-h">The unglamorous part, done well</h2>
+      </div>
+      <div class="about">
+        <p class="reveal">Most of my work is about making a result mean the same thing on every machine, every run. If a test passes once and fails the next time, it hasn't told you anything about the model.</p>
+        <p class="reveal" data-delay="1">Over the last year and a half I've written 350+ approved tasks for Terminal Bench and Marlin v3, each backed by a deterministic Python test suite and packaged in its own Docker environment. Right now I review AI model responses at Handshake AI for correctness and code quality.</p>
+        <p class="note reveal" data-delay="2">Debugging-first by habit: I'd rather trace a flaky build to its root than mark it "retry". I'm finishing an MBA in IT and Data Science & AI alongside the work, and I'm available to join immediately.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Experience -->
+  <section class="section" id="experience" aria-labelledby="xp-h">
+    <div class="wrap section-grid">
+      <div class="section-head reveal">
+        <span class="mono">02 — Experience</span>
+        <h2 id="xp-h">Where I've worked</h2>
+      </div>
+      <ol class="xp">
+        <li class="reveal">
+          <div class="when">
+            <span class="mono now">Nov 2026 — Present</span>
+            <span class="mono">Remote</span>
+          </div>
+          <div>
+            <h3 class="role">Freelance AI Evaluation</h3>
+            <p class="co">Handshake AI <span>· Model training & evaluation</span></p>
+            <ul>
+              <li>Review AI model responses to technical and software-engineering tasks for correctness and code quality.</li>
+              <li>Contribute to model training and evaluation projects as a freelance evaluator.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="when">
+            <span class="mono">Dec 2025 — Nov 2026</span>
+            <span class="mono">Remote</span>
+          </div>
+          <div>
+            <h3 class="role">Freelance AI Evaluation Engineer</h3>
+            <p class="co">Snorkel AI projects <span>· Terminal Bench 2.0, Marlin v3</span></p>
+            <ul>
+              <li>Shipped 350+ approved command-line tasks (200+ Terminal Bench, 150+ Marlin v3) that test AI agents on real Linux, systems and software-engineering problems.</li>
+              <li>Wrote a deterministic Python test suite for every task, so results stay consistent across repeated runs and environments.</li>
+              <li>Packaged each task in a reproducible Docker environment so it behaves identically on any machine.</li>
+              <li>Automated validation with Python and Shell scripts; fixed build failures, dependency conflicts and flaky tests.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="reveal">
+          <div class="when">
+            <span class="mono">Jul 2025 — Dec 2025</span>
+            <span class="mono">Internship</span>
+          </div>
+          <div>
+            <h3 class="role">Software Development Intern</h3>
+            <p class="co">Xelron AI <span>· Terminal Bench, Harbor</span></p>
+            <ul>
+              <li>Designed Terminal Bench and Harbor tasks that evaluate AI agents in Linux command-line environments.</li>
+              <li>Built Dockerised test environments with automated Python and Bash validation.</li>
+              <li>Debugged Linux, build and dependency issues and documented the fixes as reusable workflows.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. Selected work -->
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap section-grid">
+      <div class="section-head reveal">
+        <span class="mono">03 — Selected work</span>
+        <h2 id="work-h">Benchmarks I've built for</h2>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="top"><span class="mono num">01</span><span class="count">200+ tasks</span></div>
+          <h3>Terminal Bench 2.0</h3>
+          <p>Command-line tasks that drop an AI agent into a real Linux problem and check whether it actually solved it. Each task ships with its own pytest suite and Docker image.</p>
+          <div class="tags"><span>Python</span><span>pytest</span><span>Docker</span><span>Bash</span></div>
+        </article>
+        <article class="card reveal" data-delay="1">
+          <div class="top"><span class="mono num">02</span><span class="count">150+ tasks</span></div>
+          <h3>Marlin v3</h3>
+          <p>Systems and software-engineering tasks for evaluating AI agents, written with deterministic pass/fail results so the same task gives the same answer in any environment.</p>
+          <div class="tags"><span>Task design</span><span>Python</span><span>Linux</span><span>Docker</span></div>
+        </article>
+        <article class="card reveal" data-delay="1">
+          <div class="top"><span class="mono num">03</span><span class="count">Xelron AI</span></div>
+          <h3>Harbor</h3>
+          <p>Early benchmark work: Linux command-line tasks for agent evaluation, built in Dockerised environments with automated Python and Bash validation.</p>
+          <div class="tags"><span>Linux</span><span>Bash</span><span>Docker</span><span>Validation</span></div>
+        </article>
+        <article class="card reveal" data-delay="2">
+          <div class="top"><span class="mono num">04</span><span class="count">Across all tasks</span></div>
+          <h3>Reproducible evaluation infrastructure</h3>
+          <p>The plumbing that keeps the numbers trustworthy: scripted validation, reproducible builds, and root-causing dependency conflicts and flaky tests instead of retrying them.</p>
+          <div class="tags"><span>CI/CD</span><span>GitHub Actions</span><span>Shell</span><span>Make / CMake</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Skills -->
+  <section class="section" id="skills" aria-labelledby="skills-h">
+    <div class="wrap section-grid">
+      <div class="section-head reveal">
+        <span class="mono">04 — Skills</span>
+        <h2 id="skills-h">What I work with</h2>
+      </div>
+      <div class="skills">
+        <div class="skill reveal">
+          <span class="mono">AI Evaluation</span>
+          <ul><li>AI agent evaluation</li><li>LLM benchmarking</li><li>Reproducible evaluation pipelines</li><li>Task design</li><li>Review of AI-generated code</li></ul>
+        </div>
+        <div class="skill reveal" data-delay="1">
+          <span class="mono">Testing &amp; Automation</span>
+          <ul><li>Python</li><li>pytest</li><li>Test automation</li><li>Deterministic test suites</li><li>Test design</li><li>Task validation</li><li>Flaky-test debugging</li></ul>
+        </div>
+        <div class="skill reveal">
+          <span class="mono">CI/CD &amp; DevOps</span>
+          <ul><li>Docker</li><li>GitHub Actions</li><li>CI/CD</li><li>Build automation</li><li>Make</li><li>CMake</li><li>Oracle Cloud (OCI)</li></ul>
+        </div>
+        <div class="skill reveal" data-delay="1">
+          <span class="mono">Scripting &amp; Systems</span>
+          <ul><li>Bash / Shell</li><li>Linux (Ubuntu)</li><li>macOS</li><li>SSH</li><li>Git &amp; GitHub</li><li>npm</li><li>YAML / TOML / JSON</li></ul>
+        </div>
+        <div class="skill minor reveal">
+          <span class="mono">Also familiar with</span>
+          <ul><li>C++</li><li>Java</li></ul>
+        </div>
+        <div class="skill minor reveal" data-delay="1">
+          <span class="mono">Languages</span>
+          <ul><li>English</li><li>Hindi</li><li>Maithili</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & certifications -->
+  <section class="section" id="education" aria-labelledby="edu-h">
+    <div class="wrap section-grid">
+      <div class="section-head reveal">
+        <span class="mono">05 — Background</span>
+        <h2 id="edu-h">Education &amp; certifications</h2>
+      </div>
+      <div class="edu">
+        <div class="reveal">
+          <div class="row">
+            <h3>MBA — Information Technology; Data Science &amp; AI</h3>
+            <p>Chandigarh University</p>
+            <span class="mono">2025 — 2027 (expected)</span>
+          </div>
+          <div class="row">
+            <h3>B.E., Computer Science</h3>
+            <p>Chandigarh University</p>
+            <span class="mono">2021 — 2025</span>
+          </div>
+        </div>
+        <div class="reveal" data-delay="1">
+          <div class="row">
+            <h3>OCI Architect Associate</h3>
+            <p>Oracle</p>
+            <span class="mono">Aug 2025</span>
+          </div>
+          <div class="row">
+            <h3>OCI Foundations Associate</h3>
+            <p>Oracle</p>
+            <span class="mono">Aug 2025</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Contact -->
+  <section class="section contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap section-grid">
+      <div class="section-head reveal">
+        <span class="mono">06 — Contact</span>
+        <h2 id="contact-h">Get in touch</h2>
+      </div>
+      <div>
+        <h2 class="lede reveal">Building something that needs to <em>work every time?</em></h2>
+        <a class="email u reveal" data-delay="1" href="mailto:kunalkishor225@gmail.com">kunalkishor225@gmail.com</a>
+        <div class="actions reveal" data-delay="2">
+          <a class="btn primary" href="Kunal_Kishor_Resume.pdf" download>Download résumé <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn" href="https://linkedin.com/in/kunalkishor01" target="_blank" rel="noopener noreferrer">LinkedIn <span class="arr" aria-hidden="true">↗</span></a>
+        </div>
+        <p class="aside reveal" data-delay="3" style="margin-top: var(--s-6);">Open to AI evaluation, QA / SDET and Python roles. Remote or Gurgaon. Available to start immediately.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 7. Footer -->
+<footer>
+  <div class="wrap">
+    <span class="mono">© <span id="year">2026</span> Kunal Kishor</span>
+    <span class="mono time">Gurgaon · <time id="ist" datetime="">--:--</time> IST</span>
+    <a class="mono u-rev" href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var d = document, root = d.documentElement;
+
+    // Theme toggle
+    var btn = d.getElementById('theme'), label = d.getElementById('theme-label');
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    function current() {
+      var t = root.getAttribute('data-theme');
+      return t ? t : (mq.matches ? 'dark' : 'light');
+    }
+    function paint() {
+      var dark = current() === 'dark';
+      label.textContent = dark ? 'Light' : 'Dark';
+      btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      paint();
+    });
+    mq.addEventListener && mq.addEventListener('change', paint);
+    paint();
+
+    // Nav border on scroll
+    var nav = d.getElementById('nav');
+    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 8); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Scroll reveal
+    var els = d.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      els.forEach(function (el) { io.observe(el); });
+    } else {
+      els.forEach(function (el) { el.classList.add('in'); });
+    }
+
+    // Local time in IST
+    var t = d.getElementById('ist');
+    var fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+    function tick() {
+      var now = new Date();
+      t.textContent = fmt.format(now);
+      t.setAttribute('datetime', now.toISOString());
+    }
+    tick(); setInterval(tick, 15000);
+    d.getElementById('year').textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
