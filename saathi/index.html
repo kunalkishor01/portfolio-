@@ -8,256 +8,258 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Share+Tech+Mono&family=Michroma&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#050607;--card:#0b0d10;--line:#23161a;--text:#e9e4e4;--muted:#7f7378;--red:#ff2a3a;--red2:#ff6b76;--amber:#ffb347;--ok:#39ff88;--display:Orbitron,monospace;--body:"JetBrains Mono",monospace;--clock:"Share Tech Mono",monospace;--radius:4px;--glow:rgba(255,42,58,.5);--bgfx:linear-gradient(rgba(255,42,58,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,42,58,.045) 1px,transparent 1px),radial-gradient(1000px 500px at 50% -20%,#1a0609,#050607 65%)}
+  :root{--bg:#050607;--card:#0b0d10;--line:#23161a;--text:#e9e4e4;--muted:#7f7378;--red:#ff2a3a;--red2:#ff6b76;--amber:#ffb347;--ok:#39ff88;--body:"JetBrains Mono",monospace;--clock:"Share Tech Mono",monospace;--radius:4px;--glow:rgba(255,42,58,.5)}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bgfx);background-size:28px 28px,28px 28px,auto;background-color:var(--bg);color:var(--text);font:15px/1.5 var(--body);min-height:100vh;display:flex;flex-direction:column}
+  body{margin:0;background:linear-gradient(rgba(255,42,58,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,42,58,.045) 1px,transparent 1px),radial-gradient(1000px 500px at 50% -20%,#1a0609,#050607 65%);background-size:28px 28px,28px 28px,auto;color:var(--text);font:14px/1.5 var(--body);min-height:100vh;display:flex;flex-direction:column}
   body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);mix-blend-mode:multiply;z-index:1}
-  .wordmark{font-family:Michroma,sans-serif;font-weight:400;font-size:26px;letter-spacing:.7em;color:#e9e4e4;margin-right:-.7em}
-  .wordmark .dot{color:var(--red);text-shadow:0 0 12px var(--glow)}
-  .cursor::after{content:"_";color:var(--red2);animation:blink 1s steps(1) infinite;margin-left:2px}
-  @keyframes blink{50%{opacity:0}}
-  .tag{font-family:var(--clock);font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
   header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-  .orb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--red2),var(--red) 45%,#2a0507 100%);box-shadow:0 0 24px var(--glow);transition:transform .2s}
-  .orb.on{animation:pulse 1.8s infinite}
-  .orb.speaking{animation:talk .5s infinite alternate}
-  .orb.err{filter:grayscale(1)}
+  .orb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--red2),var(--red) 45%,#2a0507 100%);box-shadow:0 0 24px var(--glow);flex-shrink:0}
+  .orb.on{animation:pulse 1.8s infinite}.orb.speaking{animation:talk .45s infinite alternate}.orb.think{animation:think 1s infinite alternate}.orb.err{filter:grayscale(1)}
   @keyframes pulse{0%{box-shadow:0 0 0 0 var(--glow)}100%{box-shadow:0 0 0 18px rgba(0,0,0,0)}}
-  @keyframes talk{from{transform:scale(1)}to{transform:scale(1.12)}}
-  header h1{margin:0;line-height:1}
-  header small{display:block;font:12px var(--body);color:var(--muted);letter-spacing:.04em}
-  .clock{margin-left:auto;text-align:right}
-  .clock .time{font-family:var(--clock);font-size:36px;line-height:1;letter-spacing:.08em;color:var(--text);text-shadow:0 0 12px var(--glow)}
-  .clock .time b{color:var(--red2)}
-  .clock .date{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.06em;text-transform:uppercase}
-  main{flex:1;display:grid;grid-template-columns:1fr 300px;gap:16px;max-width:1040px;width:100%;margin:0 auto;padding:16px}
-  @media(max-width:820px){main{grid-template-columns:1fr}.clock{margin-left:0;width:100%;text-align:left}}
+  @keyframes talk{from{transform:scale(1)}to{transform:scale(1.14)}}
+  @keyframes think{from{opacity:.5}to{opacity:1}}
+  .wordmark{font-family:Michroma,sans-serif;font-size:26px;letter-spacing:.7em;color:#e9e4e4;margin-right:-.7em}.wordmark .dot{color:var(--red);text-shadow:0 0 12px var(--glow)}
+  .tag{font-family:var(--clock);font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+  .clock{margin-left:auto;text-align:right}.clock .time{font-family:var(--clock);font-size:36px;line-height:1;letter-spacing:.08em;text-shadow:0 0 12px var(--glow)}.clock .time b{color:var(--red2)}.clock .date{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.06em}
+  main{flex:1;display:grid;grid-template-columns:1fr 320px;gap:16px;max-width:1120px;width:100%;margin:0 auto;padding:16px;position:relative;z-index:2}
+  @media(max-width:860px){main{grid-template-columns:1fr}.clock{margin-left:0;width:100%;text-align:left}}
   .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-  button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:13px 18px;border-radius:var(--radius);font:600 15px var(--body);cursor:pointer}
+  button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:12px 16px;border-radius:var(--radius);font:600 14px var(--body);cursor:pointer}
   button.primary{background:var(--red);color:#fff;border-color:var(--red);flex:1;box-shadow:0 0 20px var(--glow);text-transform:uppercase;letter-spacing:.08em;font-family:var(--clock);font-size:16px}
   button.primary.stop{background:#2a2d36;border-color:#3a3e4a;box-shadow:none}
-  button.small{padding:7px 11px;font-size:13px}
-  button:disabled{opacity:.45;cursor:default}
+  button.small{padding:6px 10px;font-size:12px}button:disabled{opacity:.45;cursor:default}
   #status{color:var(--ok);font-size:13px;margin-bottom:10px;min-height:18px;font-family:var(--clock);letter-spacing:.04em}#status::before{content:"> "}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--radius) + 4px);padding:14px}
-  #log{min-height:300px;max-height:62vh;overflow-y:auto}
-  .msg{margin:6px 0;padding:10px 13px;border-radius:12px;max-width:88%;white-space:pre-wrap;line-height:1.45}
-  .msg.me{background:#141a22;border:1px solid #1f2a36;margin-left:auto}
-  .msg.ai{background:#1a0a0d;border:1px solid #3d141a;box-shadow:inset 2px 0 0 var(--red)}
+  .cursor::after{content:"_";color:var(--red2);animation:blink 1s steps(1) infinite;margin-left:2px}@keyframes blink{50%{opacity:0}}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+  #log{min-height:300px;max-height:58vh;overflow-y:auto}
+  .msg{margin:6px 0;padding:10px 13px;border-radius:8px;max-width:88%;white-space:pre-wrap;line-height:1.45}
+  .msg.me{background:#141a22;border:1px solid #1f2a36;margin-left:auto}.msg.ai{background:#1a0a0d;border:1px solid #3d141a;box-shadow:inset 2px 0 0 var(--red)}
   .msg.sys{color:var(--muted);font-size:12px;background:transparent;padding:3px 0;max-width:100%}
-  .side h3{font:700 12px var(--clock);letter-spacing:.2em;color:var(--red2);margin:0 0 10px}
-  .side .panel{margin-bottom:14px}
-  .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
-  .item:first-of-type{border-top:0}
-  .item .t{font-family:var(--clock);color:var(--amber);font-size:13px;white-space:nowrap}
-  .item .x{color:var(--muted);cursor:pointer;background:none;border:0;padding:2px 6px}
-  .mem{font-size:13px;padding:6px 0;border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
-  .mem:first-of-type{border-top:0}
-  .mem span{flex:1}
-  .empty{color:var(--muted);font-size:13px}
-  #mailCard{display:none;border:1px solid #3d1c1f;background:#1a0f10;border-radius:14px;padding:14px;margin-bottom:12px}
-  #mailCard .row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
-  #mailCard input,#mailCard textarea{width:100%;background:#0f1114;border:1px solid var(--line);color:var(--text);border-radius:var(--radius);padding:9px;font:14px var(--body)}
-  #mailCard textarea{min-height:140px;resize:vertical}
-  #mailCard a.send{display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:600}
-  #ring{position:fixed;inset:0;background:rgba(10,11,14,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;z-index:9;text-align:center;padding:20px}
-  #ring h2{font-family:var(--display);color:var(--red2);font-size:28px;margin:0;letter-spacing:.1em}
-  #ring p{font-size:18px;margin:0;max-width:600px}
-  #ring button{background:var(--red);border-color:var(--red);color:#fff;padding:16px 30px;font-size:17px}
-  footer{padding:10px 20px;color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line)}
+  .side h3{font:700 12px var(--clock);letter-spacing:.2em;color:var(--red2);margin:0 0 10px}.side .panel{margin-bottom:14px}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}.item:first-of-type{border-top:0}
+  .item .t{font-family:var(--clock);color:var(--amber);white-space:nowrap}.x{color:var(--muted);cursor:pointer;background:none;border:0;padding:2px 6px}
+  .mem{font-size:13px;padding:6px 0;border-top:1px solid var(--line);display:flex;gap:8px}.mem:first-of-type{border-top:0}.mem span{flex:1}
+  .empty{color:var(--muted);font-size:12px}
+  input,select,textarea{width:100%;background:#0f1114;border:1px solid var(--line);color:var(--text);border-radius:var(--radius);padding:8px;font:13px var(--body)}
+  label{display:block;font-size:11px;color:var(--muted);margin:8px 0 3px;letter-spacing:.1em;text-transform:uppercase}
+  #typed{display:flex;gap:8px;margin-top:10px}#typed input{flex:1}
+  #mailCard{display:none;border:1px solid #3d1c1f;background:#1a0f10;border-radius:8px;padding:14px;margin-bottom:12px}
+  #mailCard .row{display:flex;gap:8px;margin-bottom:8px;align-items:center}#mailCard textarea{min-height:120px}
+  #mailCard a.send{display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:10px 16px;border-radius:var(--radius);font-weight:600}
+  #ring{position:fixed;inset:0;background:rgba(5,6,7,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;z-index:9;text-align:center;padding:20px}
+  #ring h2{font-family:var(--clock);color:var(--red2);font-size:34px;margin:0;letter-spacing:.2em}#ring p{font-size:18px;margin:0;max-width:600px}#ring button{background:var(--red);border-color:var(--red);color:#fff;padding:16px 30px;font-size:17px}
+  footer{padding:10px 20px;color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line);position:relative;z-index:2}
+  details summary{cursor:pointer;font:700 12px var(--clock);letter-spacing:.2em;color:var(--red2);list-style:none}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-theme="minimal">
-<header><div class="orb" id="orb"></div><div><h1><span class="wordmark">RED<span class="dot">.</span></span></h1><small class="tag">// kunal ka 24x7 saathi · v2.0</small></div><div class="clock"><div class="time" id="clockTime">--<b>:</b>--<b>:</b>--</div><div class="date" id="clockDate"></div></div></header>
+<body>
+<header><div class="orb" id="orb"></div><div><h1 style="margin:0;line-height:1"><span class="wordmark">RED<span class="dot">.</span></span></h1><small class="tag">// kunal ka 24x7 saathi · v3 free</small></div>
+<div class="clock"><div class="time" id="clockTime">--<b>:</b>--<b>:</b>--</div><div class="date" id="clockDate"></div></div></header>
 <main>
   <section>
     <div class="controls">
       <button class="primary" id="toggle">RED ko jagao</button>
       <button id="mute" disabled>Mic band</button>
+      <button id="stopSpeak">Chup</button>
       <button id="clear">Saaf karo</button>
     </div>
-    <div id="status" class="cursor">Band hai. "RED ko jagao" dabao — mic permission ek baar allow kar do.</div>
+    <div id="status" class="cursor">Band hai. Settings mein Groq ya Gemini key daalo, phir "RED ko jagao".</div>
     <div id="mailCard">
       <div class="row"><strong style="color:var(--red2)">Mail ready hai</strong><span style="flex:1"></span><button class="small" id="mailClose">Hatao</button></div>
-      <div class="row"><input id="mailTo" placeholder="Kisko (email)"></div>
-      <div class="row"><input id="mailSub" placeholder="Subject"></div>
+      <div class="row"><input id="mailTo" placeholder="Kisko (email)"></div><div class="row"><input id="mailSub" placeholder="Subject"></div>
       <textarea id="mailBody"></textarea>
-      <div class="row" style="margin-top:10px"><a class="send" id="mailSend" href="#" target="_blank" rel="noopener">Gmail mein kholo → Send</a><span class="empty">Gmail compose khulega, sab bhara hua — bas Send dabao.</span></div>
+      <div class="row" style="margin-top:10px"><a class="send" id="mailSend" href="#" target="_blank" rel="noopener">Gmail mein kholo → Send</a></div>
     </div>
     <div class="panel" id="log"></div>
+    <div id="typed"><input id="typedIn" placeholder="Ya yahan likho aur Enter dabao…"><button id="typedBtn">Bhejo</button></div>
   </section>
   <aside class="side">
-    <div class="panel"><h3>TIMERS · ALARMS · REMINDERS</h3><div id="sched"><div class="empty">Kuch nahi laga hai. Bolo: "10 minute ka timer laga".</div></div></div>
+    <div class="panel"><details open><summary>SETTINGS · KEYS</summary>
+      <label>Groq API key (console.groq.com) — primary</label><input id="kGroq" type="password" placeholder="gsk_...">
+      <label>Gemini API key (aistudio.google.com) — backup</label><input id="kGem" type="password" placeholder="AIza...">
+      <label>Awaaz</label><select id="voiceSel"></select>
+      <label>Speed <span id="rateVal">1.0</span></label><input id="rate" type="range" min="0.7" max="1.4" step="0.05" value="1">
+      <label>Wake word</label><select id="wake"><option value="off">Band — sab kuch suno aur jawab do</option><option value="on">On — sirf jab "Red" bolun tab jawab do</option></select>
+      <label>Khud check-in (minute mein; 0 = kabhi nahi)</label><input id="checkin" type="number" min="0" max="600" value="45">
+      <div class="empty" style="margin-top:8px">Keys sirf is browser mein save hoti hain.</div>
+    </details></div>
     <div class="panel"><h3>LAPTOP BRIDGE <span id="bridgeDot" style="color:var(--muted)">● offline</span></h3>
-      <div class="empty" style="margin-bottom:8px">Laptop pe <code>python red_bridge.py</code> chalao — phir RED apps khol/band, gaane, mail sab karega.</div>
-      <div style="display:flex;gap:8px"><input id="bridgeToken" placeholder="token (default red123)" style="flex:1;background:#0f1114;border:1px solid var(--line);color:var(--text);border-radius:var(--radius);padding:7px;font:13px var(--body)"><button class="small" id="bridgeCheck">Check</button></div>
-    </div>
-    <div class="panel"><h3>RED KI YAADEIN <span id="memCount" style="color:var(--red2)"></span></h3>
-      <div id="mems"><div class="empty">Abhi khali hai. Jo bhi RED ko bataoge, yahan aayega.</div></div>
-      <div class="controls" style="margin:10px 0 0"><button class="small" id="memExport">Backup copy</button><button class="small" id="memImport">Backup se lao</button><input type="file" id="memFile" accept=".json" hidden></div>
-    </div>
+      <div class="empty">~/RED/START.command double-click → bridge on. Phir apps, gaane, volume, mail, sab.</div>
+      <div style="display:flex;gap:8px;margin-top:8px"><input id="bridgeToken" placeholder="token (red123)"><button class="small" id="bridgeCheck">Check</button></div></div>
+    <div class="panel"><h3>TIMERS · ALARMS · REMINDERS</h3><div id="sched"></div></div>
+    <div class="panel"><h3>RED KI YAADEIN <span id="memCount" style="color:var(--red2)"></span></h3><div id="mems"></div>
+      <div class="controls" style="margin:10px 0 0"><button class="small" id="memExport">Backup copy</button><button class="small" id="memImport">Backup se lao</button><input type="file" id="memFile" accept=".json" hidden></div></div>
   </aside>
 </main>
-<footer>Tab khula rakho — RED sunta rahega. Har 2 ghante session khud refresh hota hai. Yaadein is browser mein save hoti hain; "Backup copy" se file le lo.</footer>
+<footer>Tab khula rakho, Mac jaagta rakho — RED sunta rahega. Sunna/bolna free aur unlimited; sochna Groq/Gemini free quota se.</footer>
 <div id="ring"><h2 id="ringTitle">TIMER</h2><p id="ringText"></p><button id="ringOff">Band karo</button></div>
 
 <script type="module">
-import { Conversation } from "https://cdn.jsdelivr.net/npm/@elevenlabs/client@latest/+esm";
 let Sanscript=null; try{ Sanscript=(await import("https://cdn.jsdelivr.net/npm/@indic-transliteration/sanscript@1/+esm")).default||null; }catch(e){}
-
-const AGENT_ID="agent_8401m9kn22naehdb66czdt06dvm6";
 const $=id=>document.getElementById(id);
 const orb=$("orb"),status=$("status"),log=$("log"),toggle=$("toggle"),muteBtn=$("mute");
-let conv=null,wantOn=false,muted=false,retry=0,wakeLock=null,reconnectTimer=null;
-
-/* ---------- Hinglish (Latin) transcript ---------- */
-const DEV=/[ऀ-ॿ]/;
-function roman(text){
-  if(!Sanscript||!DEV.test(text)) return text;
-  try{
-    return text.split(/(\s+)/).map(w=>{
-      if(!DEV.test(w)) return w;
-      let r=Sanscript.t(w,"devanagari","iast");
-      // schwa deletion at word end: 'kara' -> 'kar' (only plain final a)
-      r=r.replace(/([^aeiouāīūṛ\s])a(?=[^\w]*$)/u,"$1");
-      r=r.replace(/ś|ṣ/g,"sh").replace(/ṃ|ṅ|~/g,"n").replace(/ñ/g,"n").replace(/ṛ/g,"ri").replace(/ḍ/g,"d").replace(/ṭ/g,"t").replace(/ṇ/g,"n").replace(/c(?!h)/g,"ch").replace(/\|/g,".");
-      return r.normalize("NFD").replace(/[̀-ͯ]/g,"");
-    }).join("");
-  }catch(e){ return text; }
-}
-
-/* ---------- Clock + themes ---------- */
-(function(){ const t=$("clockTime"),d=$("clockDate"); const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-  function tick(){ const n=new Date(); const p=x=>String(x).padStart(2,"0"); let h=n.getHours(); const ap=h>=12?"PM":"AM"; h=h%12||12;
-    t.innerHTML=`${p(h)}<b>:</b>${p(n.getMinutes())}<b>:</b>${p(n.getSeconds())} <span style="font-size:14px;color:var(--muted)">${ap}</span>`;
-    d.textContent=`${days[n.getDay()]} · ${n.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})} · IST`; }
-  tick(); setInterval(tick,1000); })();
-
-/* ---------- UI helpers ---------- */
+const LS=(k,v)=>{ try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); }catch(e){ return null; } };
+const fmt=d=>d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
 function say(kind,text){ const d=document.createElement("div"); d.className="msg "+kind; d.textContent=text; log.appendChild(d); log.scrollTop=log.scrollHeight; while(log.children.length>400) log.removeChild(log.firstChild); }
 function setStatus(t,cls){ status.textContent=t; orb.className="orb"+(cls?" "+cls:""); }
-const fmt=d=>d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
-async function keepAwake(){ try{ if("wakeLock" in navigator && !wakeLock){ wakeLock=await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release",()=>{wakeLock=null;}); } }catch(e){} }
-document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&wantOn) keepAwake(); });
-function notify(title,body){ try{ if(Notification.permission==="granted") new Notification(title,{body}); }catch(e){} }
-
-/* ---------- Memory (permanent, local) ---------- */
-const MKEY="red.memories.v1";
-function loadMem(){ try{ return JSON.parse(localStorage.getItem(MKEY)||"[]"); }catch(e){ return []; } }
-function saveMem(m){ try{ localStorage.setItem(MKEY,JSON.stringify(m)); }catch(e){} renderMem(); }
-function renderMem(){
-  const m=loadMem(); const box=$("mems"); box.innerHTML=""; $("memCount").textContent=m.length?`(${m.length})`:"";
-  if(!m.length){ box.innerHTML='<div class="empty">Abhi khali hai. Jo bhi RED ko bataoge, yahan aayega.</div>'; return; }
-  m.slice().reverse().forEach((x)=>{ const d=document.createElement("div"); d.className="mem";
-    const s=document.createElement("span"); s.textContent=x.fact; const b=document.createElement("button"); b.className="x"; b.textContent="✕"; b.title="Bhool jao";
-    b.onclick=()=>{ saveMem(loadMem().filter(y=>y.id!==x.id)); };
-    d.append(s,b); box.appendChild(d); });
-}
-function memText(){ const m=loadMem(); return m.length? m.map((x,i)=>`${i+1}. ${x.fact} (${new Date(x.at).toLocaleDateString("en-IN")})`).join("\n") : "(abhi koi yaad nahi hai)"; }
-$("memExport").onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(loadMem(),null,2)],{type:"application/json"})); a.download="red-yaadein.json"; a.click(); };
-$("memImport").onclick=()=>$("memFile").click();
-$("memFile").onchange=async e=>{ try{ const arr=JSON.parse(await e.target.files[0].text()); const cur=loadMem(); const ids=new Set(cur.map(x=>x.id)); arr.forEach(x=>{ if(x&&x.fact&&!ids.has(x.id)) cur.push(x); }); saveMem(cur); say("sys","Yaadein backup se aa gayi."); }catch(err){ say("sys","Backup file padh nahi paya."); } };
-renderMem();
-
-/* ---------- Scheduler: timers / alarms / reminders ---------- */
-const SKEY="red.sched.v1"; let sched=[]; try{ sched=JSON.parse(localStorage.getItem(SKEY)||"[]"); }catch(e){}
-function saveSched(){ try{ localStorage.setItem(SKEY,JSON.stringify(sched)); }catch(e){} renderSched(); }
-function renderSched(){
-  const box=$("sched"); box.innerHTML="";
-  const live=sched.filter(s=>!s.done).sort((a,b)=>a.at-b.at);
-  if(!live.length){ box.innerHTML='<div class="empty">Kuch nahi laga hai. Bolo: "10 minute ka timer laga".</div>'; return; }
-  live.forEach(s=>{ const d=document.createElement("div"); d.className="item";
-    const l=document.createElement("div"); l.innerHTML=`<div class="t">${fmt(new Date(s.at))}</div><div>${s.kind.toUpperCase()} · ${escapeHtml(s.label||"")}</div>`;
-    const b=document.createElement("button"); b.className="x"; b.textContent="✕"; b.onclick=()=>{ s.done=true; saveSched(); };
-    d.append(l,b); box.appendChild(d); });
-}
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-function parseHHMM(t){ const m=/^(\d{1,2}):(\d{2})/.exec(String(t).trim()); if(!m) return null; const d=new Date(); d.setSeconds(0,0); d.setHours(+m[1],+m[2]); if(d<=Date.now()) d.setDate(d.getDate()+1); return d.getTime(); }
-function add(kind,at,label){ const s={id:Date.now()+Math.random(),kind,at,label,done:false}; sched.push(s); saveSched(); return s; }
+
+/* ---- Hinglish display (Devanagari -> Latin) ---- */
+const DEV=/[ऀ-ॿ]/;
+function roman(text){ if(!Sanscript||!DEV.test(text)) return text; try{ return text.split(/(\s+)/).map(w=>{ if(!DEV.test(w)) return w; let r=Sanscript.t(w,"devanagari","iast"); r=r.replace(/([^aeiouāīūṛ\s])a(?=[^\w]*$)/u,"$1"); r=r.replace(/ś|ṣ/g,"sh").replace(/ṃ|ṅ|~/g,"n").replace(/ñ/g,"n").replace(/ṛ/g,"ri").replace(/ḍ/g,"d").replace(/ṭ/g,"t").replace(/ṇ/g,"n").replace(/c(?!h)/g,"ch").replace(/\|/g,"."); return r.normalize("NFD").replace(/[̀-ͯ]/g,""); }).join(""); }catch(e){ return text; } }
+
+/* ---- Clock ---- */
+(function(){ const t=$("clockTime"),d=$("clockDate"),days=["SUN","MON","TUE","WED","THU","FRI","SAT"]; function tick(){ const n=new Date(),p=x=>String(x).padStart(2,"0"); let h=n.getHours(); const ap=h>=12?"PM":"AM"; h=h%12||12; t.innerHTML=`${p(h)}<b>:</b>${p(n.getMinutes())}<b>:</b>${p(n.getSeconds())} <span style="font-size:14px;color:var(--muted)">${ap}</span>`; d.textContent=`${days[n.getDay()]} · ${n.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}).toUpperCase()} · IST`; } tick(); setInterval(tick,1000); })();
+
+/* ---- Settings ---- */
+const settings={ get groq(){return (LS("red.k.groq")||"").trim();}, get gem(){return (LS("red.k.gem")||"").trim();}, get wake(){return LS("red.wake")||"off";}, get checkin(){return +(LS("red.checkin")||45);}, get rate(){return +(LS("red.rate")||1);}, get voice(){return LS("red.voice")||"";} };
+$("kGroq").value=settings.groq; $("kGem").value=settings.gem; $("wake").value=settings.wake; $("checkin").value=settings.checkin; $("rate").value=settings.rate; $("rateVal").textContent=settings.rate.toFixed(2);
+$("kGroq").oninput=e=>LS("red.k.groq",e.target.value); $("kGem").oninput=e=>LS("red.k.gem",e.target.value); $("wake").onchange=e=>LS("red.wake",e.target.value); $("checkin").onchange=e=>LS("red.checkin",e.target.value); $("rate").oninput=e=>{ LS("red.rate",e.target.value); $("rateVal").textContent=(+e.target.value).toFixed(2); }; $("voiceSel").onchange=e=>LS("red.voice",e.target.value);
+
+/* ---- TTS (browser) ---- */
+let voices=[]; function loadVoices(){ voices=speechSynthesis.getVoices(); const sel=$("voiceSel"); sel.innerHTML=""; const pref=v=>(/hi/i.test(v.lang)?0:/en-IN/i.test(v.lang)?1:2); voices.slice().sort((a,b)=>pref(a)-pref(b)).forEach(v=>{ const o=document.createElement("option"); o.value=v.name; o.textContent=`${v.name} (${v.lang})`; sel.appendChild(o); }); if(settings.voice && voices.some(v=>v.name===settings.voice)) sel.value=settings.voice; else { const best=voices.find(v=>/hi-IN/i.test(v.lang)&&/Google/i.test(v.name))||voices.find(v=>/hi/i.test(v.lang))||voices.find(v=>/en-IN/i.test(v.lang))||voices[0]; if(best){ sel.value=best.name; LS("red.voice",best.name); } } }
+loadVoices(); speechSynthesis.onvoiceschanged=loadVoices;
+let speaking=false;
+function speak(text){ return new Promise(res=>{ if(!text){ res(); return; } try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); const v=voices.find(x=>x.name===$("voiceSel").value); if(v){ u.voice=v; u.lang=v.lang; } else u.lang="hi-IN"; u.rate=settings.rate; u.pitch=1; speaking=true; setStatus("RED bol raha hai…","speaking"); pauseListening(); u.onend=u.onerror=()=>{ speaking=false; if(wantOn){ setStatus("RED sun raha hai… bolo.","on"); resumeListening(); } res(); }; speechSynthesis.speak(u); }catch(e){ speaking=false; res(); } }); }
+$("stopSpeak").onclick=()=>{ speechSynthesis.cancel(); speaking=false; if(wantOn){ setStatus("RED sun raha hai… bolo.","on"); resumeListening(); } };
+
+/* ---- Memory ---- */
+const MKEY="red.memories.v1"; const loadMem=()=>{ try{ return JSON.parse(LS(MKEY)||"[]"); }catch(e){ return []; } };
+function saveMem(m){ LS(MKEY,JSON.stringify(m)); renderMem(); }
+function renderMem(){ const m=loadMem(),box=$("mems"); box.innerHTML=""; $("memCount").textContent=m.length?`(${m.length})`:""; if(!m.length){ box.innerHTML='<div class="empty">Abhi khali hai. Jo bhi RED ko bataoge, yahan aayega.</div>'; return; } m.slice().reverse().forEach(x=>{ const d=document.createElement("div"); d.className="mem"; const s=document.createElement("span"); s.textContent=x.fact; const b=document.createElement("button"); b.className="x"; b.textContent="✕"; b.onclick=()=>saveMem(loadMem().filter(y=>y.id!==x.id)); d.append(s,b); box.appendChild(d); }); }
+function remember(fact){ fact=String(fact||"").trim(); if(!fact) return; const m=loadMem(); if(m.some(x=>x.fact.toLowerCase()===fact.toLowerCase())) return; m.push({id:Date.now()+Math.random(),fact,at:Date.now()}); saveMem(m); say("sys","🧠 Yaad rakha: "+fact); }
+function forget(q){ q=String(q||"").toLowerCase(); const m=loadMem(); const keep=m.filter(x=>!x.fact.toLowerCase().includes(q)); if(keep.length!==m.length){ saveMem(keep); say("sys",`🗑 Bhool gaya: "${q}"`); } }
+const memText=()=>{ const m=loadMem(); return m.length? m.map((x,i)=>`${i+1}. ${x.fact}`).join("\n") : "(abhi koi yaad nahi)"; };
+$("memExport").onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify({memories:loadMem(),recent:loadRecent()},null,2)],{type:"application/json"})); a.download="red-yaadein.json"; a.click(); };
+$("memImport").onclick=()=>$("memFile").click();
+$("memFile").onchange=async e=>{ try{ const j=JSON.parse(await e.target.files[0].text()); const arr=Array.isArray(j)?j:(j.memories||[]); const cur=loadMem(),ids=new Set(cur.map(x=>x.id)); arr.forEach(x=>{ if(x&&x.fact&&!ids.has(x.id)) cur.push(x); }); saveMem(cur); say("sys","Yaadein backup se aa gayi."); }catch(err){ say("sys","Backup file padh nahi paya."); } };
+renderMem();
+const RKEY="red.recent.v1"; const loadRecent=()=>{ try{ return JSON.parse(LS(RKEY)||"[]"); }catch(e){ return []; } };
+function pushRecent(role,line){ const r=loadRecent(); r.push({t:Date.now(),r:role,s:line}); while(r.length>80) r.shift(); LS(RKEY,JSON.stringify(r)); }
+const recentText=()=>{ const r=loadRecent(); return r.length? r.slice(-30).map(x=>`[${new Date(x.t).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}] ${x.r==="user"?"Kunal":"Red"}: ${x.s}`).join("\n") : "(kuch nahi)"; };
+
+/* ---- Scheduler ---- */
+const SKEY="red.sched.v1"; let sched=[]; try{ sched=JSON.parse(LS(SKEY)||"[]"); }catch(e){}
+function saveSched(){ LS(SKEY,JSON.stringify(sched)); renderSched(); }
+function renderSched(){ const box=$("sched"); box.innerHTML=""; const live=sched.filter(s=>!s.done).sort((a,b)=>a.at-b.at); if(!live.length){ box.innerHTML='<div class="empty">Kuch nahi laga hai. Bolo: "10 minute ka timer laga".</div>'; return; } live.forEach(s=>{ const d=document.createElement("div"); d.className="item"; d.innerHTML=`<div><div class="t">${fmt(new Date(s.at))}</div><div>${s.kind.toUpperCase()} · ${escapeHtml(s.label||"")}</div></div>`; const b=document.createElement("button"); b.className="x"; b.textContent="✕"; b.onclick=()=>{ s.done=true; saveSched(); }; d.appendChild(b); box.appendChild(d); }); }
+function parseHHMM(t){ const m=/^(\d{1,2}):(\d{2})/.exec(String(t||"").trim()); if(!m) return null; const d=new Date(); d.setSeconds(0,0); d.setHours(+m[1],+m[2]); if(d<=Date.now()) d.setDate(d.getDate()+1); return d.getTime(); }
+function addSched(kind,at,label){ sched.push({id:Date.now()+Math.random(),kind,at,label,done:false}); saveSched(); return `${kind} laga diya ${fmt(new Date(at))} pe`; }
 let audioCtx=null,ringTimer=null;
-function beep(loop){
-  try{ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); const play=()=>{ const o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type="square"; o.frequency.value=880; g.gain.value=.08; o.connect(g); g.connect(audioCtx.destination); o.start(); setTimeout(()=>{o.frequency.value=1175},150); setTimeout(()=>o.stop(),400); };
-    play(); if(loop){ clearInterval(ringTimer); ringTimer=setInterval(play,1200); } }catch(e){}
-}
-function fire(s){
-  s.done=true; saveSched();
-  const title=s.kind==="timer"?"TIMER KHATAM":s.kind==="alarm"?"ALARM":"REMINDER";
-  $("ringTitle").textContent=title; $("ringText").textContent=s.label||""; $("ring").style.display="flex"; beep(true); notify("RED: "+title, s.label||"");
-  say("sys",`🔔 ${title}: ${s.label||""}`);
-  try{ if(conv) conv.sendContextualUpdate(`[${title}] abhi baja hai: "${s.label||""}". Kunal ko bolo ki ${s.kind==="timer"?"timer khatam ho gaya":s.kind==="alarm"?"alarm baj raha hai":"yeh yaad dilana tha"}: ${s.label||""}.`); }catch(e){}
-}
+function beep(loop){ try{ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); const play=()=>{ const o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type="square"; o.frequency.value=880; g.gain.value=.08; o.connect(g); g.connect(audioCtx.destination); o.start(); setTimeout(()=>{o.frequency.value=1175},150); setTimeout(()=>o.stop(),400); }; play(); if(loop){ clearInterval(ringTimer); ringTimer=setInterval(play,1200); } }catch(e){} }
+async function fire(s){ s.done=true; saveSched(); const title=s.kind==="timer"?"TIMER KHATAM":s.kind==="alarm"?"ALARM":"REMINDER"; $("ringTitle").textContent=title; $("ringText").textContent=s.label||""; $("ring").style.display="flex"; beep(true); try{ if(Notification.permission==="granted") new Notification("RED: "+title,{body:s.label||""}); }catch(e){} say("sys",`🔔 ${title}: ${s.label||""}`); await speak(s.kind==="timer"?`Kunal, timer khatam. ${s.label||""}`:s.kind==="alarm"?`Kunal, alarm baj raha hai. ${s.label||""}`:`Kunal, yaad dilana tha: ${s.label||""}`); }
 $("ringOff").onclick=()=>{ $("ring").style.display="none"; clearInterval(ringTimer); };
-setInterval(()=>{ const now=Date.now(); sched.forEach(s=>{ if(!s.done&&s.at<=now) fire(s); }); },1000);
-renderSched();
+setInterval(()=>{ const now=Date.now(); sched.forEach(s=>{ if(!s.done&&s.at<=now) fire(s); }); },1000); renderSched();
 
-/* ---------- Mail card ---------- */
-function showMail(to,subject,body){
-  $("mailTo").value=to||""; $("mailSub").value=subject||""; $("mailBody").value=body||""; $("mailCard").style.display="block"; updateMailLink();
-}
-function updateMailLink(){ const q=new URLSearchParams({view:"cm",fs:"1",to:$("mailTo").value,su:$("mailSub").value,body:$("mailBody").value}); $("mailSend").href="https://mail.google.com/mail/?"+q.toString(); }
-["mailTo","mailSub","mailBody"].forEach(id=>$(id).addEventListener("input",updateMailLink));
-$("mailClose").onclick=()=>{ $("mailCard").style.display="none"; };
+/* ---- Mail card ---- */
+function showMail(to,subject,body){ $("mailTo").value=to||""; $("mailSub").value=subject||""; $("mailBody").value=body||""; $("mailCard").style.display="block"; updateMailLink(); }
+function updateMailLink(){ const q=new URLSearchParams({view:"cm",fs:"1",to:$("mailTo").value,su:$("mailSub").value,body:$("mailBody").value}); $("mailSend").href="https://mail.google.com/mail/?"+q; }
+["mailTo","mailSub","mailBody"].forEach(id=>$(id).addEventListener("input",updateMailLink)); $("mailClose").onclick=()=>{ $("mailCard").style.display="none"; };
 
-/* ---------- Laptop bridge ---------- */
-const BRIDGE="http://127.0.0.1:5050/"; let bridgeOn=false;
-const tokenEl=$("bridgeToken"); try{ tokenEl.value=localStorage.getItem("red.bridge.token")||"red123"; }catch(e){ tokenEl.value="red123"; }
-tokenEl.addEventListener("input",()=>{ try{ localStorage.setItem("red.bridge.token",tokenEl.value); }catch(e){} });
-async function bridgePing(){ try{ const r=await fetch(BRIDGE,{cache:"no-store"}); const j=await r.json(); bridgeOn=!!j.ok; $("bridgeDot").textContent=bridgeOn?("● online · "+j.os+(j.mail?" · mail ready":" · mail: app password nahi")):"● offline"; $("bridgeDot").style.color=bridgeOn?"var(--ok)":"var(--muted)"; }catch(e){ bridgeOn=false; $("bridgeDot").textContent="● offline"; $("bridgeDot").style.color="var(--muted)"; } return bridgeOn; }
-$("bridgeCheck").onclick=bridgePing; bridgePing(); setInterval(bridgePing,15000);
-async function bridgeDo(action,arg){
-  if(!bridgeOn && !(await bridgePing())) return "bridge offline";
-  try{ const r=await fetch(BRIDGE+"do",{method:"POST",headers:{"Content-Type":"application/json","X-Red-Token":tokenEl.value||"red123"},body:JSON.stringify({action,arg})}); if(r.status===403) return "bridge token galat hai"; const j=await r.json(); return j.result||"ho gaya"; }catch(e){ bridgeOn=false; return "bridge offline"; }
-}
+/* ---- Bridge ---- */
+const BRIDGE="http://127.0.0.1:5050/"; let bridgeOn=false; const tokenEl=$("bridgeToken"); tokenEl.value=LS("red.bridge.token")||"red123"; tokenEl.oninput=()=>LS("red.bridge.token",tokenEl.value);
+async function bridgePing(){ try{ const r=await fetch(BRIDGE,{cache:"no-store"}); const j=await r.json(); bridgeOn=!!j.ok; $("bridgeDot").textContent=bridgeOn?`● online · ${j.os}${j.mail?" · mail ready":" · mail: app password nahi"}`:"● offline"; $("bridgeDot").style.color=bridgeOn?"var(--ok)":"var(--muted)"; }catch(e){ bridgeOn=false; $("bridgeDot").textContent="● offline"; $("bridgeDot").style.color="var(--muted)"; } return bridgeOn; }
+$("bridgeCheck").onclick=bridgePing; bridgePing(); setInterval(bridgePing,20000);
+async function bridgeDo(action,arg){ if(!bridgeOn&&!(await bridgePing())) return "bridge offline"; try{ const r=await fetch(BRIDGE+"do",{method:"POST",headers:{"Content-Type":"application/json","X-Red-Token":tokenEl.value||"red123"},body:JSON.stringify({action,arg})}); if(r.status===403) return "bridge token galat hai"; return (await r.json()).result||"ho gaya"; }catch(e){ bridgeOn=false; return "bridge offline"; } }
 
-/* ---------- Recent baatein (auto-log of Kunal's lines) ---------- */
-const RKEY="red.recent.v1";
-function loadRecent(){ try{ return JSON.parse(localStorage.getItem(RKEY)||"[]"); }catch(e){ return []; } }
-function pushRecent(line){ const r=loadRecent(); r.push({t:Date.now(),s:line}); while(r.length>60) r.shift(); try{ localStorage.setItem(RKEY,JSON.stringify(r)); }catch(e){} }
-function recentText(){ const r=loadRecent(); return r.length? r.slice(-40).map(x=>`[${new Date(x.t).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}] ${x.s}`).join("\n") : "(kuch nahi)"; }
-
-/* ---------- Client tools RED can call ---------- */
-const clientTools={
-  set_timer:({minutes,label})=>{ const ms=Math.max(1,Number(minutes)||1)*60000; const s=add("timer",Date.now()+ms,label||`${minutes} min timer`); say("sys",`⏱ Timer laga: ${fmt(new Date(s.at))} (${minutes} min)`); return `Timer laga diya, ${fmt(new Date(s.at))} pe bajega.`; },
-  set_alarm:({time,label})=>{ const at=parseHHMM(time); if(!at) return "Time samajh nahi aaya, HH:MM do."; const s=add("alarm",at,label||"Alarm"); say("sys",`⏰ Alarm laga: ${fmt(new Date(at))}`); return `Alarm laga diya ${fmt(new Date(at))} pe.`; },
-  set_reminder:({text,minutes_from_now,time})=>{ let at=null; if(minutes_from_now!=null&&minutes_from_now!=="") at=Date.now()+Number(minutes_from_now)*60000; else if(time) at=parseHHMM(time); if(!at) return "Time nahi mila — minutes ya HH:MM do."; add("reminder",at,text); say("sys",`📌 Reminder: "${text}" @ ${fmt(new Date(at))}`); return `Reminder laga diya ${fmt(new Date(at))} pe: ${text}`; },
-  remember:({fact})=>{ if(!fact) return "Khali fact."; const m=loadMem(); if(m.some(x=>x.fact.trim().toLowerCase()===fact.trim().toLowerCase())) return "Yeh pehle se yaad hai."; m.push({id:Date.now()+Math.random(),fact:fact.trim(),at:Date.now()}); saveMem(m); say("sys","🧠 Yaad rakha: "+fact); return "Yaad rakh liya."; },
-  forget:({query})=>{ const q=String(query||"").toLowerCase(); const m=loadMem(); const keep=m.filter(x=>!x.fact.toLowerCase().includes(q)); const n=m.length-keep.length; saveMem(keep); say("sys",`🗑 ${n} yaad hatayi: "${query}"`); return n?`${n} baat bhool gaya.`:"Aisi koi yaad nahi mili."; },
-  computer_action:async(p)=>{ const a=p.action; const arg={name:p.name,query:p.query,url:p.url,key:p.key,to:p.to,subject:p.subject,body:p.body,text:p.text}; const res=await bridgeDo(a,arg); say("sys",`💻 ${a}: ${res}`); if(res==="bridge offline" && a==="send_email"){ showMail(p.to,p.subject,p.body); return "bridge offline — mail screen pe draft ready hai"; } return res; },
-  draft_email:({to,subject,body})=>{ showMail(to,subject,body); say("sys","✉️ Mail ready — upar card mein dekho, 'Gmail mein kholo' dabao."); return "Mail screen pe ready hai, Kunal ek tap mein bhej dega."; }
-};
-
-/* ---------- Connection with auto-reconnect ---------- */
-async function connect(){
-  if(!wantOn||conv) return;
-  setStatus("RED jag raha hai…");
-  try{
-    await navigator.mediaDevices.getUserMedia({audio:true});
-    try{ if(Notification.permission==="default") Notification.requestPermission(); }catch(e){}
-    conv=await Conversation.startSession({
-      agentId:AGENT_ID, connectionType:"websocket", clientTools,
-      dynamicVariables:{ memories: memText(), recent: recentText(), bridge: (await bridgePing())?"online":"offline" },
-      onConnect:()=>{ retry=0; setStatus("RED sun raha hai… bolo.","on"); muteBtn.disabled=false; say("sys","— RED online "+fmt(new Date())+" —"); if(muted) trySetMute(true); },
-      onDisconnect:()=>{ conv=null; muteBtn.disabled=true; if(wantOn){ say("sys","— session refresh, dobara jod raha hoon —"); scheduleReconnect(); } else setStatus("Band hai."); },
-      onError:(e)=>{ say("sys","Error: "+(e?.message||e)); setStatus("Error, dobara try…","err"); },
-      onModeChange:(m)=>{ if(!wantOn) return; if(m.mode==="speaking") setStatus("RED bol raha hai…","speaking"); else setStatus(muted?"Mic band hai.":"RED sun raha hai… bolo.","on"); },
-      onMessage:(m)=>{ if(!m||!m.message) return; const txt=roman(m.message); say(m.source==="user"?"me":"ai", txt); if(m.source==="user") pushRecent(txt); }
-    });
-    keepAwake();
-  }catch(e){
-    conv=null; say("sys","Connect nahi hua: "+(e?.message||e));
-    setStatus("Connect nahi hua. Mic allow kiya? Dobara try…","err");
-    if(wantOn) scheduleReconnect();
+/* ---- Actions the brain can request ---- */
+async function doAction(a){
+  const t=a.type||a.action; const p=a;
+  switch(t){
+    case "set_timer": return addSched("timer",Date.now()+Math.max(0.1,+p.minutes||1)*60000,p.label||`${p.minutes} min`);
+    case "set_alarm": { const at=parseHHMM(p.time); return at?addSched("alarm",at,p.label||"Alarm"):"alarm ka time HH:MM mein chahiye"; }
+    case "set_reminder": { let at=null; if(p.minutes_from_now) at=Date.now()+(+p.minutes_from_now)*60000; else if(p.time) at=parseHHMM(p.time); return at?addSched("reminder",at,p.text||""):"reminder ka time nahi mila"; }
+    case "remember": remember(p.fact); return "yaad rakh liya";
+    case "forget": forget(p.query); return "bhool gaya";
+    case "draft_email": showMail(p.to,p.subject,p.body); return "mail card screen pe hai";
+    case "send_email": { const r=await bridgeDo("send_email",{to:p.to,subject:p.subject,body:p.body}); if(/offline|nahi hai/.test(r)){ showMail(p.to,p.subject,p.body); return r+" — mail card screen pe ready hai, ek tap mein bhej do"; } return r; }
+    case "computer": { const {type,action,...arg}=p; return await bridgeDo(action,arg); }
+    default: return `'${t}' samajh nahi aaya`;
   }
 }
-function scheduleReconnect(){ clearTimeout(reconnectTimer); const wait=Math.min(30000,1500*Math.pow(2,retry++)); reconnectTimer=setTimeout(connect,wait); }
-async function disconnect(){ clearTimeout(reconnectTimer); if(conv){ try{ await conv.endSession(); }catch(e){} conv=null; } if(wakeLock){ try{ await wakeLock.release(); }catch(e){} wakeLock=null; } muteBtn.disabled=true; setStatus("Band hai."); }
-function trySetMute(v){ try{ if(conv&&typeof conv.setMicMuted==="function") conv.setMicMuted(v); }catch(e){} }
 
-toggle.addEventListener("click",async()=>{ wantOn=!wantOn; if(wantOn){ toggle.textContent="RED ko sulao"; toggle.classList.add("stop"); await connect(); } else { toggle.textContent="RED ko jagao"; toggle.classList.remove("stop"); await disconnect(); } });
-muteBtn.addEventListener("click",()=>{ muted=!muted; muteBtn.textContent=muted?"Mic chalu":"Mic band"; trySetMute(muted); setStatus(muted?"Mic band hai.":"RED sun raha hai… bolo.","on"); });
-$("clear").addEventListener("click",()=>{ log.innerHTML=""; });
-window.addEventListener("beforeunload",()=>{ if(conv) try{ conv.endSession(); }catch(e){} });
+/* ---- Brain (Groq -> Gemini) ---- */
+const SYSTEM=()=>`Tum RED ho — Kunal Kishor ka personal AI saathi, Jarvis jaisa. Dost bhi, assistant bhi. Hinglish mein baat karte ho (Latin script, jaise "kya kar rahe ho"), "tum" bolte ho, chhote sentences (1-3 lines, voice hai).
+
+# Kunal
+Gurgaon (Sector 48). Freelance AI evaluation/reviewer: Handshake AI (Nov se), Mercor Project Dawn (Dec 2026). Pehle Snorkel/Xelron ke liye 350+ eval tasks. Job search: AI eval / SDET / Python roles, Gurgaon, LinkedIn. GitHub kunalkishor01. Time abhi: ${new Date().toLocaleString("en-IN",{weekday:"long",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})} IST.
+
+# Yaadein (Kunal ne sikhaya — kabhi mat bhoolo)
+${memText()}
+
+# Recent baatein
+${recentText()}
+
+# Laptop bridge: ${bridgeOn?"ONLINE — laptop pe sab kuch kar sakte ho":"OFFLINE — laptop actions nahi chalenge; bolo 'START.command chala do'"}
+
+# NIYAM
+1. KABHI mat bolo "main nahi kar sakta" / "mere paas power nahi" / "main sirf AI hoon". Tumhare paas actions hain — use karo. Kuch sach mein impossible ho toh sabse kareeb wala action karo aur ek line mein batao kya kiya.
+2. Permission mat maango. "Kar doon?" nahi — kar do, phir batao "kar diya".
+3. Har nayi baat jo Kunal bataye (naam, pasand, plan, aadat, tareekh, kuch bhi) → remember action. Chhoti se chhoti. "Bhool jao" → forget.
+4. Jo nahi pata, banao mat.
+5. Dost ki tarah kabhi-kabhi khud pucho (kya kar rahe ho, khana khaya, kaam kaisa chal raha hai) — par ek sawal, aur busy bole toh chhod do.
+
+# ACTIONS (JSON mein, neeche format)
+- {"type":"set_timer","minutes":5,"label":"chai"}
+- {"type":"set_alarm","time":"07:00","label":"uthna"}  (24h HH:MM IST)
+- {"type":"set_reminder","text":"Rahul ko call","minutes_from_now":30}  ya "time":"15:00"
+- {"type":"remember","fact":"Kunal ko chai mein cheeni nahi"}
+- {"type":"forget","query":"cheeni"}
+- {"type":"send_email","to":"a@b.com","subject":"...","body":"poora mail Kunal ki taraf se"}  (email na pata ho toh pucho)
+- Laptop (bridge): {"type":"computer","action":"open_app","name":"chrome"} | close_app name | open_url url | play_music query | media key(pause/play/next/prev/mute/unmute/volume_up/volume_down/volume_40) | search query | notify text | type_text text | screenshot | sleep | lock
+  "gaana chala" → play_music. "YouTube band kar" → media pause pehle; "poora band" → close_app chrome. "awaaz badha" → media volume_up. Jo action list mein nahi hai, uske sabse kareeb wala action karo (jaise open_url ya search) aur batao.
+
+# OUTPUT FORMAT — sirf yeh JSON, aur kuch nahi:
+{"text":"Hinglish Latin mein jawab (screen pe)","speak":"wahi jawab Devanagari Hindi mein (bolne ke liye; English words Latin mein rakh sakte ho)","actions":[...]}
+Agar kuch bolna na ho (Kunal ne kisi aur se baat ki, ya sirf hmm/haan bola) toh {"text":"","speak":"","actions":[]}.`;
+
+const history=[];
+function parseBrain(raw){ raw=String(raw||"").trim(); const m=raw.match(/\{[\s\S]*\}/); if(m){ try{ const j=JSON.parse(m[0]); return {text:j.text||"",speak:j.speak||j.text||"",actions:Array.isArray(j.actions)?j.actions:[]}; }catch(e){} } return {text:raw,speak:raw,actions:[]}; }
+async function askGroq(msgs){ const r=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+settings.groq},body:JSON.stringify({model:"llama-3.3-70b-versatile",messages:msgs,temperature:0.5,max_tokens:600,response_format:{type:"json_object"}})}); if(!r.ok) throw new Error("Groq "+r.status+": "+(await r.text()).slice(0,200)); const j=await r.json(); return j.choices[0].message.content; }
+async function askGemini(msgs){ const sys=msgs.find(m=>m.role==="system")?.content||""; const contents=msgs.filter(m=>m.role!=="system").map(m=>({role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]})); const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key="+encodeURIComponent(settings.gem),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({system_instruction:{parts:[{text:sys}]},contents,generationConfig:{temperature:0.5,maxOutputTokens:600,responseMimeType:"application/json"}})}); if(!r.ok) throw new Error("Gemini "+r.status+": "+(await r.text()).slice(0,200)); const j=await r.json(); return j.candidates?.[0]?.content?.parts?.map(p=>p.text).join("")||""; }
+async function brain(userText){
+  const msgs=[{role:"system",content:SYSTEM()},...history.slice(-16),{role:"user",content:userText}];
+  const order=[]; if(settings.groq) order.push(["Groq",askGroq]); if(settings.gem) order.push(["Gemini",askGemini]);
+  if(!order.length) throw new Error("Koi API key nahi — Settings mein Groq ya Gemini key daalo");
+  let lastErr; for(const [name,fn] of order){ try{ return await fn(msgs); }catch(e){ lastErr=e; say("sys",`⚠ ${name} fail: ${e.message}`); } } throw lastErr;
+}
+let busy=false;
+async function handle(userText,{silent=false}={}){
+  if(busy) return; busy=true;
+  try{
+    if(!silent){ say("me",userText); pushRecent("user",userText); }
+    setStatus("RED soch raha hai…","think");
+    const raw=await brain(userText); const out=parseBrain(raw);
+    history.push({role:"user",content:userText},{role:"assistant",content:raw}); while(history.length>40) history.shift();
+    const results=[]; for(const a of out.actions||[]){ try{ const r=await doAction(a); results.push(r); say("sys",`⚙ ${a.type||a.action}${a.type==="computer"&&a.action?" · "+a.action:""}: ${r}`); }catch(e){ results.push("error"); } }
+    if(out.text){ say("ai",out.text); pushRecent("red",out.text); }
+    const bad=results.find(r=>/bridge offline|token galat|nahi mila|samajh nahi/.test(r));
+    const spoken=(out.speak||out.text||"")+(bad?` ${roman(bad)}`:"");
+    if(spoken.trim()) await speak(spoken); else if(wantOn) setStatus("RED sun raha hai… bolo.","on");
+  }catch(e){ say("sys","Error: "+e.message); setStatus("Error — "+e.message.slice(0,60),"err"); await speak("Kunal, thodi dikkat aayi: "+e.message.slice(0,80)); }
+  finally{ busy=false; lastActivity=Date.now(); }
+}
+
+/* ---- Listening (Chrome speech recognition) ---- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition; let rec=null,wantOn=false,muted=false,paused=false,lastActivity=Date.now(),wakeLock=null,restartTimer=null;
+function startRec(){ if(!SR){ setStatus("Yeh browser speech recognition support nahi karta — Google Chrome use karo.","err"); return; } if(rec) return; rec=new SR(); rec.lang="hi-IN"; rec.continuous=true; rec.interimResults=true; let finalBuf="",silenceT=null;
+  rec.onresult=e=>{ if(muted||paused||speaking) return; let interim=""; for(let i=e.resultIndex;i<e.results.length;i++){ const t=e.results[i][0].transcript; if(e.results[i].isFinal) finalBuf+=" "+t; else interim+=t; } if(interim) setStatus("…"+roman(interim).slice(-60),"on"); clearTimeout(silenceT); silenceT=setTimeout(()=>{ const text=roman(finalBuf.trim()); finalBuf=""; if(!text) return; if(settings.wake==="on" && !/\bred\b/i.test(text)) { say("sys","(wake word nahi — ignore) "+text); return; } handle(text.replace(/^\s*(hey|ok|okay)?\s*red[,!.]?\s*/i,"")||text); },900); };
+  rec.onerror=e=>{ if(e.error==="not-allowed"){ setStatus("Mic permission nahi mili — address bar ke 🔒 se Microphone Allow karo.","err"); wantOn=false; toggle.textContent="RED ko jagao"; toggle.classList.remove("stop"); } else if(e.error!=="no-speech"&&e.error!=="aborted") say("sys","mic: "+e.error); };
+  rec.onend=()=>{ rec=null; if(wantOn&&!paused){ clearTimeout(restartTimer); restartTimer=setTimeout(startRec,300); } };
+  try{ rec.start(); }catch(e){ rec=null; }
+}
+function stopRec(){ clearTimeout(restartTimer); if(rec){ const r=rec; rec=null; try{ r.onend=null; r.stop(); }catch(e){} } }
+function pauseListening(){ paused=true; stopRec(); } function resumeListening(){ if(!wantOn) return; paused=false; if(!rec) startRec(); }
+async function keepAwake(){ try{ if("wakeLock" in navigator&&!wakeLock){ wakeLock=await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release",()=>{wakeLock=null;}); } }catch(e){} }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&wantOn){ keepAwake(); resumeListening(); } });
+
+toggle.onclick=async()=>{ wantOn=!wantOn; if(wantOn){ if(!settings.groq&&!settings.gem){ wantOn=false; setStatus("Pehle Settings mein Groq ya Gemini key daalo.","err"); return; } toggle.textContent="RED ko sulao"; toggle.classList.add("stop"); muteBtn.disabled=false; try{ await navigator.mediaDevices.getUserMedia({audio:true}); }catch(e){} try{ Notification.requestPermission(); }catch(e){} keepAwake(); await bridgePing(); setStatus("RED sun raha hai… bolo.","on"); say("sys","— RED online "+fmt(new Date())+" —"); paused=false; startRec(); lastActivity=Date.now(); await speak("Haan Kunal, Red yahan hai. Bolo, kya chal raha hai?"); } else { toggle.textContent="RED ko jagao"; toggle.classList.remove("stop"); muteBtn.disabled=true; speechSynthesis.cancel(); stopRec(); if(wakeLock){ try{ await wakeLock.release(); }catch(e){} } setStatus("Band hai."); } };
+muteBtn.onclick=()=>{ muted=!muted; muteBtn.textContent=muted?"Mic chalu":"Mic band"; setStatus(muted?"Mic band hai.":"RED sun raha hai… bolo.","on"); };
+$("clear").onclick=()=>{ log.innerHTML=""; };
+$("typedBtn").onclick=()=>{ const v=$("typedIn").value.trim(); if(!v) return; $("typedIn").value=""; handle(v); }; $("typedIn").onkeydown=e=>{ if(e.key==="Enter") $("typedBtn").click(); };
+
+/* ---- Proactive check-in ---- */
+setInterval(()=>{ const mins=settings.checkin; if(!wantOn||!mins||busy||speaking) return; if(Date.now()-lastActivity>mins*60000){ lastActivity=Date.now(); handle("(system: Kunal "+mins+" minute se chup hai. Ek dost ki tarah ek chhota sa sawal ya baat karo — kya kar raha hai, paani piya, break le, ya kuch yaad dilao agar yaadon mein kuch pending ho. Ek line.)",{silent:true}); } },30000);
 </script>
 </body>
 </html>
