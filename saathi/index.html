@@ -3,117 +3,222 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saathi — 24x7</title>
+<meta name="theme-color" content="#0a0b0e">
+<title>RED — 24x7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0e1013;--card:#171a1f;--line:#262b33;--text:#eef1f5;--muted:#8d96a3;--accent:#5ad18f;--warn:#f0b35a;--err:#ef6b6b}
+  :root{--bg:#0a0b0e;--card:#12141a;--line:#23262f;--text:#eef1f5;--muted:#8a93a3;--red:#ff3b3b;--red2:#ff6a6a;--amber:#f5b342;--ok:#5ad18f}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-  header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
-  header h1{font-size:18px;margin:0;font-weight:600}
-  .dot{width:12px;height:12px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 0 rgba(90,209,143,.6)}
-  .dot.on{background:var(--accent);animation:pulse 1.6s infinite}
-  .dot.speaking{background:var(--warn)}
-  .dot.err{background:var(--err)}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(90,209,143,.6)}100%{box-shadow:0 0 0 12px rgba(90,209,143,0)}}
-  main{flex:1;display:flex;flex-direction:column;max-width:720px;width:100%;margin:0 auto;padding:20px}
-  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-  button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:14px 20px;border-radius:12px;font-size:16px;cursor:pointer}
-  button.primary{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:600;flex:1}
-  button.primary.stop{background:var(--err);border-color:var(--err);color:#fff}
-  button:disabled{opacity:.5;cursor:default}
-  #status{color:var(--muted);font-size:14px;margin-bottom:12px}
-  #log{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-y:auto;min-height:260px;max-height:60vh}
-  .msg{margin:6px 0;padding:10px 12px;border-radius:10px;max-width:85%;white-space:pre-wrap}
-  .msg.me{background:#20303f;margin-left:auto}
-  .msg.ai{background:#1f2a22}
-  .msg.sys{color:var(--muted);font-size:13px;background:transparent;padding:4px 0;max-width:100%}
-  footer{padding:12px 20px;color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line)}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1d0f12 0%,var(--bg) 60%);color:var(--text);font:15px/1.5 Sora,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+  header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
+  .orb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#ff3b3b 45%,#6b0f0f 100%);box-shadow:0 0 0 0 rgba(255,59,59,.5);transition:transform .2s}
+  .orb.on{animation:pulse 1.8s infinite}
+  .orb.speaking{animation:talk .5s infinite alternate}
+  .orb.err{filter:grayscale(1)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,59,59,.55)}100%{box-shadow:0 0 0 18px rgba(255,59,59,0)}}
+  @keyframes talk{from{transform:scale(1)}to{transform:scale(1.12)}}
+  header h1{font-family:Orbitron,sans-serif;font-size:22px;letter-spacing:.18em;margin:0;color:var(--red2)}
+  header small{display:block;font:12px Sora;color:var(--muted);letter-spacing:.04em}
+  main{flex:1;display:grid;grid-template-columns:1fr 300px;gap:16px;max-width:1040px;width:100%;margin:0 auto;padding:16px}
+  @media(max-width:820px){main{grid-template-columns:1fr}}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:13px 18px;border-radius:12px;font:600 15px Sora;cursor:pointer}
+  button.primary{background:var(--red);color:#fff;border-color:var(--red);flex:1;letter-spacing:.04em}
+  button.primary.stop{background:#2a2d36;border-color:#3a3e4a}
+  button.small{padding:7px 11px;font-size:13px}
+  button:disabled{opacity:.45;cursor:default}
+  #status{color:var(--muted);font-size:13px;margin-bottom:10px;min-height:18px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  #log{min-height:300px;max-height:62vh;overflow-y:auto}
+  .msg{margin:6px 0;padding:10px 13px;border-radius:12px;max-width:88%;white-space:pre-wrap;line-height:1.45}
+  .msg.me{background:#1b2230;margin-left:auto}
+  .msg.ai{background:#2a1416;border:1px solid #3d1c1f}
+  .msg.sys{color:var(--muted);font-size:12px;background:transparent;padding:3px 0;max-width:100%}
+  .side h3{font:700 12px Orbitron;letter-spacing:.14em;color:var(--muted);margin:0 0 10px}
+  .side .panel{margin-bottom:14px}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+  .item:first-of-type{border-top:0}
+  .item .t{font-family:Orbitron;color:var(--amber);font-size:13px;white-space:nowrap}
+  .item .x{color:var(--muted);cursor:pointer;background:none;border:0;padding:2px 6px}
+  .mem{font-size:13px;padding:6px 0;border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
+  .mem:first-of-type{border-top:0}
+  .mem span{flex:1}
+  .empty{color:var(--muted);font-size:13px}
+  #mailCard{display:none;border:1px solid #3d1c1f;background:#1a0f10;border-radius:14px;padding:14px;margin-bottom:12px}
+  #mailCard .row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+  #mailCard input,#mailCard textarea{width:100%;background:#0f1114;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px;font:14px Sora}
+  #mailCard textarea{min-height:140px;resize:vertical}
+  #mailCard a.send{display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:600}
+  #ring{position:fixed;inset:0;background:rgba(10,11,14,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;z-index:9;text-align:center;padding:20px}
+  #ring h2{font-family:Orbitron;color:var(--red2);font-size:28px;margin:0;letter-spacing:.1em}
+  #ring p{font-size:18px;margin:0;max-width:600px}
+  #ring button{background:var(--red);border-color:var(--red);color:#fff;padding:16px 30px;font-size:17px}
+  footer{padding:10px 20px;color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line)}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="dot" id="dot"></div><h1>Saathi — Kunal ka 24x7 dost</h1></header>
+<header><div class="orb" id="orb"></div><div><h1>RED</h1><small>Kunal ka 24x7 saathi</small></div></header>
 <main>
-  <div class="controls">
-    <button class="primary" id="toggle">Shuru karo</button>
-    <button id="mute" disabled>Mic band</button>
-    <button id="clear">Saaf karo</button>
-  </div>
-  <div id="status">Band hai. "Shuru karo" dabao — mic permission maangega, ek baar allow kar do.</div>
-  <div id="log"></div>
+  <section>
+    <div class="controls">
+      <button class="primary" id="toggle">RED ko jagao</button>
+      <button id="mute" disabled>Mic band</button>
+      <button id="clear">Saaf karo</button>
+    </div>
+    <div id="status">Band hai. "RED ko jagao" dabao — mic permission ek baar allow kar do.</div>
+    <div id="mailCard">
+      <div class="row"><strong style="color:var(--red2)">Mail ready hai</strong><span style="flex:1"></span><button class="small" id="mailClose">Hatao</button></div>
+      <div class="row"><input id="mailTo" placeholder="Kisko (email)"></div>
+      <div class="row"><input id="mailSub" placeholder="Subject"></div>
+      <textarea id="mailBody"></textarea>
+      <div class="row" style="margin-top:10px"><a class="send" id="mailSend" href="#" target="_blank" rel="noopener">Gmail mein kholo → Send</a><span class="empty">Gmail compose khulega, sab bhara hua — bas Send dabao.</span></div>
+    </div>
+    <div class="panel" id="log"></div>
+  </section>
+  <aside class="side">
+    <div class="panel"><h3>TIMERS · ALARMS · REMINDERS</h3><div id="sched"><div class="empty">Kuch nahi laga hai. Bolo: "10 minute ka timer laga".</div></div></div>
+    <div class="panel"><h3>RED KI YAADEIN <span id="memCount" style="color:var(--red2)"></span></h3>
+      <div id="mems"><div class="empty">Abhi khali hai. Jo bhi RED ko bataoge, yahan aayega.</div></div>
+      <div class="controls" style="margin:10px 0 0"><button class="small" id="memExport">Backup copy</button><button class="small" id="memImport">Backup se lao</button><input type="file" id="memFile" accept=".json" hidden></div>
+    </div>
+  </aside>
 </main>
-<footer>Jab tak yeh tab khula hai, Saathi sunta rahega. Har 2 ghante session khud refresh hota hai. Screen band mat hone do (wake lock on hai).</footer>
+<footer>Tab khula rakho — RED sunta rahega. Har 2 ghante session khud refresh hota hai. Yaadein is browser mein save hoti hain; "Backup copy" se file le lo.</footer>
+<div id="ring"><h2 id="ringTitle">TIMER</h2><p id="ringText"></p><button id="ringOff">Band karo</button></div>
 
 <script type="module">
 import { Conversation } from "https://cdn.jsdelivr.net/npm/@elevenlabs/client@latest/+esm";
+let Sanscript=null; try{ Sanscript=(await import("https://cdn.jsdelivr.net/npm/@indic-transliteration/sanscript@1/+esm")).default||null; }catch(e){}
 
-const AGENT_ID = "agent_8401m9kn22naehdb66czdt06dvm6";
-const $ = id => document.getElementById(id);
-const dot=$("dot"), status=$("status"), log=$("log"), toggle=$("toggle"), muteBtn=$("mute"), clearBtn=$("clear");
+const AGENT_ID="agent_8401m9kn22naehdb66czdt06dvm6";
+const $=id=>document.getElementById(id);
+const orb=$("orb"),status=$("status"),log=$("log"),toggle=$("toggle"),muteBtn=$("mute");
+let conv=null,wantOn=false,muted=false,retry=0,wakeLock=null,reconnectTimer=null;
 
-let conv = null, wantOn = false, muted = false, retry = 0, wakeLock = null, reconnectTimer = null;
-
-function say(kind, text){
-  const d=document.createElement("div"); d.className="msg "+kind; d.textContent=text;
-  log.appendChild(d); log.scrollTop=log.scrollHeight;
-  while(log.children.length>400) log.removeChild(log.firstChild);
+/* ---------- Hinglish (Latin) transcript ---------- */
+const DEV=/[ऀ-ॿ]/;
+function roman(text){
+  if(!Sanscript||!DEV.test(text)) return text;
+  try{
+    return text.split(/(\s+)/).map(w=>{
+      if(!DEV.test(w)) return w;
+      let r=Sanscript.t(w,"devanagari","iast");
+      // schwa deletion at word end: 'kara' -> 'kar' (only plain final a)
+      r=r.replace(/([^aeiouāīūṛ\s])a(?=[^\w]*$)/u,"$1");
+      r=r.replace(/ś|ṣ/g,"sh").replace(/ṃ|ṅ|~/g,"n").replace(/ñ/g,"n").replace(/ṛ/g,"ri").replace(/ḍ/g,"d").replace(/ṭ/g,"t").replace(/ṇ/g,"n").replace(/c(?!h)/g,"ch").replace(/\|/g,".");
+      return r.normalize("NFD").replace(/[̀-ͯ]/g,"");
+    }).join("");
+  }catch(e){ return text; }
 }
-function setStatus(t, cls){ status.textContent=t; dot.className="dot"+(cls?" "+cls:""); }
 
-async function keepAwake(){
-  try{ if("wakeLock" in navigator && !wakeLock){ wakeLock=await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release",()=>{wakeLock=null;}); } }catch(e){}
+/* ---------- UI helpers ---------- */
+function say(kind,text){ const d=document.createElement("div"); d.className="msg "+kind; d.textContent=text; log.appendChild(d); log.scrollTop=log.scrollHeight; while(log.children.length>400) log.removeChild(log.firstChild); }
+function setStatus(t,cls){ status.textContent=t; orb.className="orb"+(cls?" "+cls:""); }
+const fmt=d=>d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+async function keepAwake(){ try{ if("wakeLock" in navigator && !wakeLock){ wakeLock=await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release",()=>{wakeLock=null;}); } }catch(e){} }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&wantOn) keepAwake(); });
+function notify(title,body){ try{ if(Notification.permission==="granted") new Notification(title,{body}); }catch(e){} }
+
+/* ---------- Memory (permanent, local) ---------- */
+const MKEY="red.memories.v1";
+function loadMem(){ try{ return JSON.parse(localStorage.getItem(MKEY)||"[]"); }catch(e){ return []; } }
+function saveMem(m){ try{ localStorage.setItem(MKEY,JSON.stringify(m)); }catch(e){} renderMem(); }
+function renderMem(){
+  const m=loadMem(); const box=$("mems"); box.innerHTML=""; $("memCount").textContent=m.length?`(${m.length})`:"";
+  if(!m.length){ box.innerHTML='<div class="empty">Abhi khali hai. Jo bhi RED ko bataoge, yahan aayega.</div>'; return; }
+  m.slice().reverse().forEach((x)=>{ const d=document.createElement("div"); d.className="mem";
+    const s=document.createElement("span"); s.textContent=x.fact; const b=document.createElement("button"); b.className="x"; b.textContent="✕"; b.title="Bhool jao";
+    b.onclick=()=>{ saveMem(loadMem().filter(y=>y.id!==x.id)); };
+    d.append(s,b); box.appendChild(d); });
 }
-document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && wantOn) keepAwake(); });
+function memText(){ const m=loadMem(); return m.length? m.map((x,i)=>`${i+1}. ${x.fact} (${new Date(x.at).toLocaleDateString("en-IN")})`).join("\n") : "(abhi koi yaad nahi hai)"; }
+$("memExport").onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(loadMem(),null,2)],{type:"application/json"})); a.download="red-yaadein.json"; a.click(); };
+$("memImport").onclick=()=>$("memFile").click();
+$("memFile").onchange=async e=>{ try{ const arr=JSON.parse(await e.target.files[0].text()); const cur=loadMem(); const ids=new Set(cur.map(x=>x.id)); arr.forEach(x=>{ if(x&&x.fact&&!ids.has(x.id)) cur.push(x); }); saveMem(cur); say("sys","Yaadein backup se aa gayi."); }catch(err){ say("sys","Backup file padh nahi paya."); } };
+renderMem();
 
+/* ---------- Scheduler: timers / alarms / reminders ---------- */
+const SKEY="red.sched.v1"; let sched=[]; try{ sched=JSON.parse(localStorage.getItem(SKEY)||"[]"); }catch(e){}
+function saveSched(){ try{ localStorage.setItem(SKEY,JSON.stringify(sched)); }catch(e){} renderSched(); }
+function renderSched(){
+  const box=$("sched"); box.innerHTML="";
+  const live=sched.filter(s=>!s.done).sort((a,b)=>a.at-b.at);
+  if(!live.length){ box.innerHTML='<div class="empty">Kuch nahi laga hai. Bolo: "10 minute ka timer laga".</div>'; return; }
+  live.forEach(s=>{ const d=document.createElement("div"); d.className="item";
+    const l=document.createElement("div"); l.innerHTML=`<div class="t">${fmt(new Date(s.at))}</div><div>${s.kind.toUpperCase()} · ${escapeHtml(s.label||"")}</div>`;
+    const b=document.createElement("button"); b.className="x"; b.textContent="✕"; b.onclick=()=>{ s.done=true; saveSched(); };
+    d.append(l,b); box.appendChild(d); });
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function parseHHMM(t){ const m=/^(\d{1,2}):(\d{2})/.exec(String(t).trim()); if(!m) return null; const d=new Date(); d.setSeconds(0,0); d.setHours(+m[1],+m[2]); if(d<=Date.now()) d.setDate(d.getDate()+1); return d.getTime(); }
+function add(kind,at,label){ const s={id:Date.now()+Math.random(),kind,at,label,done:false}; sched.push(s); saveSched(); return s; }
+let audioCtx=null,ringTimer=null;
+function beep(loop){
+  try{ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)(); const play=()=>{ const o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type="square"; o.frequency.value=880; g.gain.value=.08; o.connect(g); g.connect(audioCtx.destination); o.start(); setTimeout(()=>{o.frequency.value=1175},150); setTimeout(()=>o.stop(),400); };
+    play(); if(loop){ clearInterval(ringTimer); ringTimer=setInterval(play,1200); } }catch(e){}
+}
+function fire(s){
+  s.done=true; saveSched();
+  const title=s.kind==="timer"?"TIMER KHATAM":s.kind==="alarm"?"ALARM":"REMINDER";
+  $("ringTitle").textContent=title; $("ringText").textContent=s.label||""; $("ring").style.display="flex"; beep(true); notify("RED: "+title, s.label||"");
+  say("sys",`🔔 ${title}: ${s.label||""}`);
+  try{ if(conv) conv.sendContextualUpdate(`[${title}] abhi baja hai: "${s.label||""}". Kunal ko bolo ki ${s.kind==="timer"?"timer khatam ho gaya":s.kind==="alarm"?"alarm baj raha hai":"yeh yaad dilana tha"}: ${s.label||""}.`); }catch(e){}
+}
+$("ringOff").onclick=()=>{ $("ring").style.display="none"; clearInterval(ringTimer); };
+setInterval(()=>{ const now=Date.now(); sched.forEach(s=>{ if(!s.done&&s.at<=now) fire(s); }); },1000);
+renderSched();
+
+/* ---------- Mail card ---------- */
+function showMail(to,subject,body){
+  $("mailTo").value=to||""; $("mailSub").value=subject||""; $("mailBody").value=body||""; $("mailCard").style.display="block"; updateMailLink();
+}
+function updateMailLink(){ const q=new URLSearchParams({view:"cm",fs:"1",to:$("mailTo").value,su:$("mailSub").value,body:$("mailBody").value}); $("mailSend").href="https://mail.google.com/mail/?"+q.toString(); }
+["mailTo","mailSub","mailBody"].forEach(id=>$(id).addEventListener("input",updateMailLink));
+$("mailClose").onclick=()=>{ $("mailCard").style.display="none"; };
+
+/* ---------- Client tools RED can call ---------- */
+const clientTools={
+  set_timer:({minutes,label})=>{ const ms=Math.max(1,Number(minutes)||1)*60000; const s=add("timer",Date.now()+ms,label||`${minutes} min timer`); say("sys",`⏱ Timer laga: ${fmt(new Date(s.at))} (${minutes} min)`); return `Timer laga diya, ${fmt(new Date(s.at))} pe bajega.`; },
+  set_alarm:({time,label})=>{ const at=parseHHMM(time); if(!at) return "Time samajh nahi aaya, HH:MM do."; const s=add("alarm",at,label||"Alarm"); say("sys",`⏰ Alarm laga: ${fmt(new Date(at))}`); return `Alarm laga diya ${fmt(new Date(at))} pe.`; },
+  set_reminder:({text,minutes_from_now,time})=>{ let at=null; if(minutes_from_now!=null&&minutes_from_now!=="") at=Date.now()+Number(minutes_from_now)*60000; else if(time) at=parseHHMM(time); if(!at) return "Time nahi mila — minutes ya HH:MM do."; add("reminder",at,text); say("sys",`📌 Reminder: "${text}" @ ${fmt(new Date(at))}`); return `Reminder laga diya ${fmt(new Date(at))} pe: ${text}`; },
+  remember:({fact})=>{ if(!fact) return "Khali fact."; const m=loadMem(); if(m.some(x=>x.fact.trim().toLowerCase()===fact.trim().toLowerCase())) return "Yeh pehle se yaad hai."; m.push({id:Date.now()+Math.random(),fact:fact.trim(),at:Date.now()}); saveMem(m); say("sys","🧠 Yaad rakha: "+fact); return "Yaad rakh liya."; },
+  forget:({query})=>{ const q=String(query||"").toLowerCase(); const m=loadMem(); const keep=m.filter(x=>!x.fact.toLowerCase().includes(q)); const n=m.length-keep.length; saveMem(keep); say("sys",`🗑 ${n} yaad hatayi: "${query}"`); return n?`${n} baat bhool gaya.`:"Aisi koi yaad nahi mili."; },
+  draft_email:({to,subject,body})=>{ showMail(to,subject,body); say("sys","✉️ Mail ready — upar card mein dekho, 'Gmail mein kholo' dabao."); return "Mail screen pe ready hai, Kunal ek tap mein bhej dega."; }
+};
+
+/* ---------- Connection with auto-reconnect ---------- */
 async function connect(){
-  if(!wantOn || conv) return;
-  setStatus("Connect ho raha hai…");
+  if(!wantOn||conv) return;
+  setStatus("RED jag raha hai…");
   try{
     await navigator.mediaDevices.getUserMedia({audio:true});
-    conv = await Conversation.startSession({
-      agentId: AGENT_ID,
-      connectionType: "websocket",
-      onConnect: ()=>{ retry=0; setStatus("Sun raha hoon… bolo.", "on"); muteBtn.disabled=false; say("sys","— connected "+new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})+" —"); if(muted) trySetMute(true); },
-      onDisconnect: ()=>{ conv=null; muteBtn.disabled=true; if(wantOn){ say("sys","— session khatam, dobara jod raha hoon —"); scheduleReconnect(); } else { setStatus("Band hai."); } },
-      onError: (e)=>{ say("sys","Error: "+(e?.message||e)); setStatus("Error aaya, dobara try kar raha hoon…","err"); },
-      onModeChange: (m)=>{ if(!wantOn) return; if(m.mode==="speaking") setStatus("Saathi bol raha hai…","speaking"); else setStatus(muted?"Mic band hai (sun nahi raha).":"Sun raha hoon… bolo.","on"); },
-      onMessage: (m)=>{ if(!m||!m.message) return; say(m.source==="user"?"me":"ai", m.message); }
+    try{ if(Notification.permission==="default") Notification.requestPermission(); }catch(e){}
+    conv=await Conversation.startSession({
+      agentId:AGENT_ID, connectionType:"websocket", clientTools,
+      dynamicVariables:{ memories: memText() },
+      onConnect:()=>{ retry=0; setStatus("RED sun raha hai… bolo.","on"); muteBtn.disabled=false; say("sys","— RED online "+fmt(new Date())+" —"); if(muted) trySetMute(true); },
+      onDisconnect:()=>{ conv=null; muteBtn.disabled=true; if(wantOn){ say("sys","— session refresh, dobara jod raha hoon —"); scheduleReconnect(); } else setStatus("Band hai."); },
+      onError:(e)=>{ say("sys","Error: "+(e?.message||e)); setStatus("Error, dobara try…","err"); },
+      onModeChange:(m)=>{ if(!wantOn) return; if(m.mode==="speaking") setStatus("RED bol raha hai…","speaking"); else setStatus(muted?"Mic band hai.":"RED sun raha hai… bolo.","on"); },
+      onMessage:(m)=>{ if(!m||!m.message) return; say(m.source==="user"?"me":"ai", roman(m.message)); }
     });
     keepAwake();
   }catch(e){
-    conv=null;
-    say("sys","Connect nahi hua: "+(e?.message||e));
-    setStatus("Connect nahi hua. Mic allow kiya? Dobara try kar raha hoon…","err");
+    conv=null; say("sys","Connect nahi hua: "+(e?.message||e));
+    setStatus("Connect nahi hua. Mic allow kiya? Dobara try…","err");
     if(wantOn) scheduleReconnect();
   }
 }
-function scheduleReconnect(){
-  clearTimeout(reconnectTimer);
-  const wait=Math.min(30000, 1500*Math.pow(2,retry++));
-  reconnectTimer=setTimeout(connect, wait);
-}
-async function disconnect(){
-  clearTimeout(reconnectTimer);
-  if(conv){ try{ await conv.endSession(); }catch(e){} conv=null; }
-  if(wakeLock){ try{ await wakeLock.release(); }catch(e){} wakeLock=null; }
-  muteBtn.disabled=true;
-  setStatus("Band hai.");
-}
-function trySetMute(v){
-  try{ if(conv && typeof conv.setMicMuted==="function") conv.setMicMuted(v); }catch(e){}
-}
+function scheduleReconnect(){ clearTimeout(reconnectTimer); const wait=Math.min(30000,1500*Math.pow(2,retry++)); reconnectTimer=setTimeout(connect,wait); }
+async function disconnect(){ clearTimeout(reconnectTimer); if(conv){ try{ await conv.endSession(); }catch(e){} conv=null; } if(wakeLock){ try{ await wakeLock.release(); }catch(e){} wakeLock=null; } muteBtn.disabled=true; setStatus("Band hai."); }
+function trySetMute(v){ try{ if(conv&&typeof conv.setMicMuted==="function") conv.setMicMuted(v); }catch(e){} }
 
-toggle.addEventListener("click", async ()=>{
-  wantOn=!wantOn;
-  if(wantOn){ toggle.textContent="Band karo"; toggle.classList.add("stop"); await connect(); }
-  else { toggle.textContent="Shuru karo"; toggle.classList.remove("stop"); await disconnect(); }
-});
-muteBtn.addEventListener("click", ()=>{
-  muted=!muted; muteBtn.textContent=muted?"Mic chalu":"Mic band"; trySetMute(muted);
-  setStatus(muted?"Mic band hai (sun nahi raha).":"Sun raha hoon… bolo.","on");
-});
-clearBtn.addEventListener("click", ()=>{ log.innerHTML=""; });
-window.addEventListener("beforeunload", ()=>{ if(conv) try{ conv.endSession(); }catch(e){} });
+toggle.addEventListener("click",async()=>{ wantOn=!wantOn; if(wantOn){ toggle.textContent="RED ko sulao"; toggle.classList.add("stop"); await connect(); } else { toggle.textContent="RED ko jagao"; toggle.classList.remove("stop"); await disconnect(); } });
+muteBtn.addEventListener("click",()=>{ muted=!muted; muteBtn.textContent=muted?"Mic chalu":"Mic band"; trySetMute(muted); setStatus(muted?"Mic band hai.":"RED sun raha hai… bolo.","on"); });
+$("clear").addEventListener("click",()=>{ log.innerHTML=""; });
+window.addEventListener("beforeunload",()=>{ if(conv) try{ conv.endSession(); }catch(e){} });
 </script>
 </body>
 </html>
