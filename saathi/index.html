@@ -89,6 +89,10 @@
   </section>
   <aside class="side">
     <div class="panel"><h3>TIMERS · ALARMS · REMINDERS</h3><div id="sched"><div class="empty">Kuch nahi laga hai. Bolo: "10 minute ka timer laga".</div></div></div>
+    <div class="panel"><h3>LAPTOP BRIDGE <span id="bridgeDot" style="color:var(--muted)">● offline</span></h3>
+      <div class="empty" style="margin-bottom:8px">Laptop pe <code>python red_bridge.py</code> chalao — phir RED apps khol/band, gaane, mail sab karega.</div>
+      <div style="display:flex;gap:8px"><input id="bridgeToken" placeholder="token (default red123)" style="flex:1;background:#0f1114;border:1px solid var(--line);color:var(--text);border-radius:var(--radius);padding:7px;font:13px var(--body)"><button class="small" id="bridgeCheck">Check</button></div>
+    </div>
     <div class="panel"><h3>RED KI YAADEIN <span id="memCount" style="color:var(--red2)"></span></h3>
       <div id="mems"><div class="empty">Abhi khali hai. Jo bhi RED ko bataoge, yahan aayega.</div></div>
       <div class="controls" style="margin:10px 0 0"><button class="small" id="memExport">Backup copy</button><button class="small" id="memImport">Backup se lao</button><input type="file" id="memFile" accept=".json" hidden></div>
@@ -195,6 +199,23 @@ function updateMailLink(){ const q=new URLSearchParams({view:"cm",fs:"1",to:$("m
 ["mailTo","mailSub","mailBody"].forEach(id=>$(id).addEventListener("input",updateMailLink));
 $("mailClose").onclick=()=>{ $("mailCard").style.display="none"; };
 
+/* ---------- Laptop bridge ---------- */
+const BRIDGE="http://127.0.0.1:5050/"; let bridgeOn=false;
+const tokenEl=$("bridgeToken"); try{ tokenEl.value=localStorage.getItem("red.bridge.token")||"red123"; }catch(e){ tokenEl.value="red123"; }
+tokenEl.addEventListener("input",()=>{ try{ localStorage.setItem("red.bridge.token",tokenEl.value); }catch(e){} });
+async function bridgePing(){ try{ const r=await fetch(BRIDGE,{cache:"no-store"}); const j=await r.json(); bridgeOn=!!j.ok; $("bridgeDot").textContent=bridgeOn?("● online · "+j.os+(j.mail?" · mail ready":" · mail: app password nahi")):"● offline"; $("bridgeDot").style.color=bridgeOn?"var(--ok)":"var(--muted)"; }catch(e){ bridgeOn=false; $("bridgeDot").textContent="● offline"; $("bridgeDot").style.color="var(--muted)"; } return bridgeOn; }
+$("bridgeCheck").onclick=bridgePing; bridgePing(); setInterval(bridgePing,15000);
+async function bridgeDo(action,arg){
+  if(!bridgeOn && !(await bridgePing())) return "bridge offline";
+  try{ const r=await fetch(BRIDGE+"do",{method:"POST",headers:{"Content-Type":"application/json","X-Red-Token":tokenEl.value||"red123"},body:JSON.stringify({action,arg})}); if(r.status===403) return "bridge token galat hai"; const j=await r.json(); return j.result||"ho gaya"; }catch(e){ bridgeOn=false; return "bridge offline"; }
+}
+
+/* ---------- Recent baatein (auto-log of Kunal's lines) ---------- */
+const RKEY="red.recent.v1";
+function loadRecent(){ try{ return JSON.parse(localStorage.getItem(RKEY)||"[]"); }catch(e){ return []; } }
+function pushRecent(line){ const r=loadRecent(); r.push({t:Date.now(),s:line}); while(r.length>60) r.shift(); try{ localStorage.setItem(RKEY,JSON.stringify(r)); }catch(e){} }
+function recentText(){ const r=loadRecent(); return r.length? r.slice(-40).map(x=>`[${new Date(x.t).toLocaleString("en-IN",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})}] ${x.s}`).join("\n") : "(kuch nahi)"; }
+
 /* ---------- Client tools RED can call ---------- */
 const clientTools={
   set_timer:({minutes,label})=>{ const ms=Math.max(1,Number(minutes)||1)*60000; const s=add("timer",Date.now()+ms,label||`${minutes} min timer`); say("sys",`⏱ Timer laga: ${fmt(new Date(s.at))} (${minutes} min)`); return `Timer laga diya, ${fmt(new Date(s.at))} pe bajega.`; },
@@ -202,6 +223,7 @@ const clientTools={
   set_reminder:({text,minutes_from_now,time})=>{ let at=null; if(minutes_from_now!=null&&minutes_from_now!=="") at=Date.now()+Number(minutes_from_now)*60000; else if(time) at=parseHHMM(time); if(!at) return "Time nahi mila — minutes ya HH:MM do."; add("reminder",at,text); say("sys",`📌 Reminder: "${text}" @ ${fmt(new Date(at))}`); return `Reminder laga diya ${fmt(new Date(at))} pe: ${text}`; },
   remember:({fact})=>{ if(!fact) return "Khali fact."; const m=loadMem(); if(m.some(x=>x.fact.trim().toLowerCase()===fact.trim().toLowerCase())) return "Yeh pehle se yaad hai."; m.push({id:Date.now()+Math.random(),fact:fact.trim(),at:Date.now()}); saveMem(m); say("sys","🧠 Yaad rakha: "+fact); return "Yaad rakh liya."; },
   forget:({query})=>{ const q=String(query||"").toLowerCase(); const m=loadMem(); const keep=m.filter(x=>!x.fact.toLowerCase().includes(q)); const n=m.length-keep.length; saveMem(keep); say("sys",`🗑 ${n} yaad hatayi: "${query}"`); return n?`${n} baat bhool gaya.`:"Aisi koi yaad nahi mili."; },
+  computer_action:async(p)=>{ const a=p.action; const arg={name:p.name,query:p.query,url:p.url,key:p.key,to:p.to,subject:p.subject,body:p.body,text:p.text}; const res=await bridgeDo(a,arg); say("sys",`💻 ${a}: ${res}`); if(res==="bridge offline" && a==="send_email"){ showMail(p.to,p.subject,p.body); return "bridge offline — mail screen pe draft ready hai"; } return res; },
   draft_email:({to,subject,body})=>{ showMail(to,subject,body); say("sys","✉️ Mail ready — upar card mein dekho, 'Gmail mein kholo' dabao."); return "Mail screen pe ready hai, Kunal ek tap mein bhej dega."; }
 };
 
@@ -214,12 +236,12 @@ async function connect(){
     try{ if(Notification.permission==="default") Notification.requestPermission(); }catch(e){}
     conv=await Conversation.startSession({
       agentId:AGENT_ID, connectionType:"websocket", clientTools,
-      dynamicVariables:{ memories: memText() },
+      dynamicVariables:{ memories: memText(), recent: recentText(), bridge: (await bridgePing())?"online":"offline" },
       onConnect:()=>{ retry=0; setStatus("RED sun raha hai… bolo.","on"); muteBtn.disabled=false; say("sys","— RED online "+fmt(new Date())+" —"); if(muted) trySetMute(true); },
       onDisconnect:()=>{ conv=null; muteBtn.disabled=true; if(wantOn){ say("sys","— session refresh, dobara jod raha hoon —"); scheduleReconnect(); } else setStatus("Band hai."); },
       onError:(e)=>{ say("sys","Error: "+(e?.message||e)); setStatus("Error, dobara try…","err"); },
       onModeChange:(m)=>{ if(!wantOn) return; if(m.mode==="speaking") setStatus("RED bol raha hai…","speaking"); else setStatus(muted?"Mic band hai.":"RED sun raha hai… bolo.","on"); },
-      onMessage:(m)=>{ if(!m||!m.message) return; say(m.source==="user"?"me":"ai", roman(m.message)); }
+      onMessage:(m)=>{ if(!m||!m.message) return; const txt=roman(m.message); say(m.source==="user"?"me":"ai", txt); if(m.source==="user") pushRecent(txt); }
     });
     keepAwake();
   }catch(e){
