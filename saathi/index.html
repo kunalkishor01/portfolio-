@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saathi — 24x7</title>
+<style>
+  :root{--bg:#0e1013;--card:#171a1f;--line:#262b33;--text:#eef1f5;--muted:#8d96a3;--accent:#5ad18f;--warn:#f0b35a;--err:#ef6b6b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+  header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+  header h1{font-size:18px;margin:0;font-weight:600}
+  .dot{width:12px;height:12px;border-radius:50%;background:var(--muted);box-shadow:0 0 0 0 rgba(90,209,143,.6)}
+  .dot.on{background:var(--accent);animation:pulse 1.6s infinite}
+  .dot.speaking{background:var(--warn)}
+  .dot.err{background:var(--err)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(90,209,143,.6)}100%{box-shadow:0 0 0 12px rgba(90,209,143,0)}}
+  main{flex:1;display:flex;flex-direction:column;max-width:720px;width:100%;margin:0 auto;padding:20px}
+  .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:14px 20px;border-radius:12px;font-size:16px;cursor:pointer}
+  button.primary{background:var(--accent);color:#06240f;border-color:var(--accent);font-weight:600;flex:1}
+  button.primary.stop{background:var(--err);border-color:var(--err);color:#fff}
+  button:disabled{opacity:.5;cursor:default}
+  #status{color:var(--muted);font-size:14px;margin-bottom:12px}
+  #log{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;overflow-y:auto;min-height:260px;max-height:60vh}
+  .msg{margin:6px 0;padding:10px 12px;border-radius:10px;max-width:85%;white-space:pre-wrap}
+  .msg.me{background:#20303f;margin-left:auto}
+  .msg.ai{background:#1f2a22}
+  .msg.sys{color:var(--muted);font-size:13px;background:transparent;padding:4px 0;max-width:100%}
+  footer{padding:12px 20px;color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line)}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="dot" id="dot"></div><h1>Saathi — Kunal ka 24x7 dost</h1></header>
+<main>
+  <div class="controls">
+    <button class="primary" id="toggle">Shuru karo</button>
+    <button id="mute" disabled>Mic band</button>
+    <button id="clear">Saaf karo</button>
+  </div>
+  <div id="status">Band hai. "Shuru karo" dabao — mic permission maangega, ek baar allow kar do.</div>
+  <div id="log"></div>
+</main>
+<footer>Jab tak yeh tab khula hai, Saathi sunta rahega. Har 2 ghante session khud refresh hota hai. Screen band mat hone do (wake lock on hai).</footer>
+
+<script type="module">
+import { Conversation } from "https://cdn.jsdelivr.net/npm/@elevenlabs/client@latest/+esm";
+
+const AGENT_ID = "agent_8401m9kn22naehdb66czdt06dvm6";
+const $ = id => document.getElementById(id);
+const dot=$("dot"), status=$("status"), log=$("log"), toggle=$("toggle"), muteBtn=$("mute"), clearBtn=$("clear");
+
+let conv = null, wantOn = false, muted = false, retry = 0, wakeLock = null, reconnectTimer = null;
+
+function say(kind, text){
+  const d=document.createElement("div"); d.className="msg "+kind; d.textContent=text;
+  log.appendChild(d); log.scrollTop=log.scrollHeight;
+  while(log.children.length>400) log.removeChild(log.firstChild);
+}
+function setStatus(t, cls){ status.textContent=t; dot.className="dot"+(cls?" "+cls:""); }
+
+async function keepAwake(){
+  try{ if("wakeLock" in navigator && !wakeLock){ wakeLock=await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release",()=>{wakeLock=null;}); } }catch(e){}
+}
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible" && wantOn) keepAwake(); });
+
+async function connect(){
+  if(!wantOn || conv) return;
+  setStatus("Connect ho raha hai…");
+  try{
+    await navigator.mediaDevices.getUserMedia({audio:true});
+    conv = await Conversation.startSession({
+      agentId: AGENT_ID,
+      connectionType: "websocket",
+      onConnect: ()=>{ retry=0; setStatus("Sun raha hoon… bolo.", "on"); muteBtn.disabled=false; say("sys","— connected "+new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})+" —"); if(muted) trySetMute(true); },
+      onDisconnect: ()=>{ conv=null; muteBtn.disabled=true; if(wantOn){ say("sys","— session khatam, dobara jod raha hoon —"); scheduleReconnect(); } else { setStatus("Band hai."); } },
+      onError: (e)=>{ say("sys","Error: "+(e?.message||e)); setStatus("Error aaya, dobara try kar raha hoon…","err"); },
+      onModeChange: (m)=>{ if(!wantOn) return; if(m.mode==="speaking") setStatus("Saathi bol raha hai…","speaking"); else setStatus(muted?"Mic band hai (sun nahi raha).":"Sun raha hoon… bolo.","on"); },
+      onMessage: (m)=>{ if(!m||!m.message) return; say(m.source==="user"?"me":"ai", m.message); }
+    });
+    keepAwake();
+  }catch(e){
+    conv=null;
+    say("sys","Connect nahi hua: "+(e?.message||e));
+    setStatus("Connect nahi hua. Mic allow kiya? Dobara try kar raha hoon…","err");
+    if(wantOn) scheduleReconnect();
+  }
+}
+function scheduleReconnect(){
+  clearTimeout(reconnectTimer);
+  const wait=Math.min(30000, 1500*Math.pow(2,retry++));
+  reconnectTimer=setTimeout(connect, wait);
+}
+async function disconnect(){
+  clearTimeout(reconnectTimer);
+  if(conv){ try{ await conv.endSession(); }catch(e){} conv=null; }
+  if(wakeLock){ try{ await wakeLock.release(); }catch(e){} wakeLock=null; }
+  muteBtn.disabled=true;
+  setStatus("Band hai.");
+}
+function trySetMute(v){
+  try{ if(conv && typeof conv.setMicMuted==="function") conv.setMicMuted(v); }catch(e){}
+}
+
+toggle.addEventListener("click", async ()=>{
+  wantOn=!wantOn;
+  if(wantOn){ toggle.textContent="Band karo"; toggle.classList.add("stop"); await connect(); }
+  else { toggle.textContent="Shuru karo"; toggle.classList.remove("stop"); await disconnect(); }
+});
+muteBtn.addEventListener("click", ()=>{
+  muted=!muted; muteBtn.textContent=muted?"Mic chalu":"Mic band"; trySetMute(muted);
+  setStatus(muted?"Mic band hai (sun nahi raha).":"Sun raha hoon… bolo.","on");
+});
+clearBtn.addEventListener("click", ()=>{ log.innerHTML=""; });
+window.addEventListener("beforeunload", ()=>{ if(conv) try{ conv.endSession(); }catch(e){} });
+</script>
+</body>
+</html>
