@@ -6,40 +6,55 @@
 <meta name="theme-color" content="#0a0b0e">
 <title>RED — 24x7</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Sora:wght@400;600&family=Rajdhani:wght@500;700&family=Exo+2:wght@400;600&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&family=Audiowide&family=Poppins:wght@400;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#0a0b0e;--card:#12141a;--line:#23262f;--text:#eef1f5;--muted:#8a93a3;--red:#ff3b3b;--red2:#ff6a6a;--amber:#f5b342;--ok:#5ad18f}
+  :root{--bg:#0a0b0e;--card:#12141a;--line:#23262f;--text:#eef1f5;--muted:#8a93a3;--red:#ff3b3b;--red2:#ff6a6a;--amber:#f5b342;--ok:#5ad18f;--display:Orbitron,sans-serif;--body:Sora,system-ui,sans-serif;--clock:Orbitron,monospace;--radius:12px;--glow:rgba(255,59,59,.55);--bgfx:radial-gradient(1200px 600px at 50% -10%,#1d0f12 0%,var(--bg) 60%)}
+  /* 2 JARVIS HUD */
+  body[data-theme="jarvis"]{--bg:#050a0f;--card:#0b141c;--line:#163040;--text:#e8f6ff;--muted:#6d8ea3;--red:#ff2e4d;--red2:#ff5c74;--display:Rajdhani,sans-serif;--body:"Exo 2",sans-serif;--clock:Rajdhani,monospace;--radius:6px;--bgfx:linear-gradient(rgba(255,46,77,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,46,77,.06) 1px,transparent 1px),radial-gradient(900px 500px at 50% 0%,#1a0a10,var(--bg) 70%);background-size:32px 32px,32px 32px,auto}
+  /* 3 MINIMAL */
+  body[data-theme="minimal"]{--bg:#111214;--card:#191b1f;--line:#2a2d33;--text:#f3f4f6;--muted:#9aa0ab;--red:#e5484d;--red2:#f27f83;--display:"Space Grotesk",sans-serif;--body:Inter,system-ui,sans-serif;--clock:"Space Grotesk",monospace;--radius:16px;--glow:rgba(229,72,77,.4);--bgfx:var(--bg)}
+  /* 4 TERMINAL */
+  body[data-theme="terminal"]{--bg:#070708;--card:#0e0f10;--line:#2b1a1a;--text:#f2e9e9;--muted:#8a7a7a;--red:#ff2b2b;--red2:#ff7070;--display:"Share Tech Mono",monospace;--body:"JetBrains Mono",monospace;--clock:"Share Tech Mono",monospace;--radius:4px;--bgfx:repeating-linear-gradient(0deg,rgba(255,43,43,.03) 0 2px,transparent 2px 4px),var(--bg)}
+  /* 5 NEON */
+  body[data-theme="neon"]{--bg:#0d0612;--card:#160b1e;--line:#33183f;--text:#fff0f6;--muted:#a989b5;--red:#ff2d7a;--red2:#ff6aa6;--display:Audiowide,sans-serif;--body:Poppins,sans-serif;--clock:Audiowide,monospace;--radius:18px;--glow:rgba(255,45,122,.6);--bgfx:radial-gradient(800px 500px at 20% -10%,#3a0a2a,transparent 60%),radial-gradient(700px 400px at 90% 10%,#2a0a3a,transparent 60%),var(--bg)}
   *{box-sizing:border-box}
-  body{margin:0;background:radial-gradient(1200px 600px at 50% -10%,#1d0f12 0%,var(--bg) 60%);color:var(--text);font:15px/1.5 Sora,system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-  header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
-  .orb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff8a8a,#ff3b3b 45%,#6b0f0f 100%);box-shadow:0 0 0 0 rgba(255,59,59,.5);transition:transform .2s}
+  body{margin:0;background:var(--bgfx);background-color:var(--bg);color:var(--text);font:15px/1.5 var(--body);min-height:100vh;display:flex;flex-direction:column}
+  header{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .orb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--red2),var(--red) 45%,#3a0808 100%);box-shadow:0 0 0 0 var(--glow);transition:transform .2s}
   .orb.on{animation:pulse 1.8s infinite}
   .orb.speaking{animation:talk .5s infinite alternate}
   .orb.err{filter:grayscale(1)}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,59,59,.55)}100%{box-shadow:0 0 0 18px rgba(255,59,59,0)}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 var(--glow)}100%{box-shadow:0 0 0 18px rgba(0,0,0,0)}}
   @keyframes talk{from{transform:scale(1)}to{transform:scale(1.12)}}
-  header h1{font-family:Orbitron,sans-serif;font-size:22px;letter-spacing:.18em;margin:0;color:var(--red2)}
-  header small{display:block;font:12px Sora;color:var(--muted);letter-spacing:.04em}
+  header h1{font-family:var(--display);font-size:24px;letter-spacing:.18em;margin:0;color:var(--red2);text-shadow:0 0 18px var(--glow)}
+  header small{display:block;font:12px var(--body);color:var(--muted);letter-spacing:.04em}
+  .clock{margin-left:auto;text-align:right}
+  .clock .time{font-family:var(--clock);font-size:34px;line-height:1;letter-spacing:.06em;color:var(--text);text-shadow:0 0 14px var(--glow)}
+  .clock .time b{color:var(--red2)}
+  .clock .date{font-size:12px;color:var(--muted);margin-top:4px;letter-spacing:.06em;text-transform:uppercase}
+  .themes{display:flex;gap:6px;flex-wrap:wrap;padding:10px 20px 0;max-width:1040px;width:100%;margin:0 auto}
+  .themes button{padding:6px 12px;font-size:12px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+  .themes button.active{background:var(--red);border-color:var(--red);color:#fff}
   main{flex:1;display:grid;grid-template-columns:1fr 300px;gap:16px;max-width:1040px;width:100%;margin:0 auto;padding:16px}
-  @media(max-width:820px){main{grid-template-columns:1fr}}
+  @media(max-width:820px){main{grid-template-columns:1fr}.clock{margin-left:0;width:100%;text-align:left}}
   .controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-  button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:13px 18px;border-radius:12px;font:600 15px Sora;cursor:pointer}
-  button.primary{background:var(--red);color:#fff;border-color:var(--red);flex:1;letter-spacing:.04em}
-  button.primary.stop{background:#2a2d36;border-color:#3a3e4a}
+  button{border:1px solid var(--line);background:var(--card);color:var(--text);padding:13px 18px;border-radius:var(--radius);font:600 15px var(--body);cursor:pointer}
+  button.primary{background:var(--red);color:#fff;border-color:var(--red);flex:1;letter-spacing:.04em;box-shadow:0 0 22px var(--glow)}
+  button.primary.stop{background:#2a2d36;border-color:#3a3e4a;box-shadow:none}
   button.small{padding:7px 11px;font-size:13px}
   button:disabled{opacity:.45;cursor:default}
   #status{color:var(--muted);font-size:13px;margin-bottom:10px;min-height:18px}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--radius) + 4px);padding:14px}
   #log{min-height:300px;max-height:62vh;overflow-y:auto}
   .msg{margin:6px 0;padding:10px 13px;border-radius:12px;max-width:88%;white-space:pre-wrap;line-height:1.45}
   .msg.me{background:#1b2230;margin-left:auto}
   .msg.ai{background:#2a1416;border:1px solid #3d1c1f}
   .msg.sys{color:var(--muted);font-size:12px;background:transparent;padding:3px 0;max-width:100%}
-  .side h3{font:700 12px Orbitron;letter-spacing:.14em;color:var(--muted);margin:0 0 10px}
+  .side h3{font:700 12px var(--display);letter-spacing:.14em;color:var(--muted);margin:0 0 10px}
   .side .panel{margin-bottom:14px}
   .item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
   .item:first-of-type{border-top:0}
-  .item .t{font-family:Orbitron;color:var(--amber);font-size:13px;white-space:nowrap}
+  .item .t{font-family:var(--clock);color:var(--amber);font-size:13px;white-space:nowrap}
   .item .x{color:var(--muted);cursor:pointer;background:none;border:0;padding:2px 6px}
   .mem{font-size:13px;padding:6px 0;border-top:1px solid var(--line);display:flex;gap:8px;align-items:flex-start}
   .mem:first-of-type{border-top:0}
@@ -47,11 +62,11 @@
   .empty{color:var(--muted);font-size:13px}
   #mailCard{display:none;border:1px solid #3d1c1f;background:#1a0f10;border-radius:14px;padding:14px;margin-bottom:12px}
   #mailCard .row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
-  #mailCard input,#mailCard textarea{width:100%;background:#0f1114;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px;font:14px Sora}
+  #mailCard input,#mailCard textarea{width:100%;background:#0f1114;border:1px solid var(--line);color:var(--text);border-radius:var(--radius);padding:9px;font:14px var(--body)}
   #mailCard textarea{min-height:140px;resize:vertical}
   #mailCard a.send{display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:600}
   #ring{position:fixed;inset:0;background:rgba(10,11,14,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;z-index:9;text-align:center;padding:20px}
-  #ring h2{font-family:Orbitron;color:var(--red2);font-size:28px;margin:0;letter-spacing:.1em}
+  #ring h2{font-family:var(--display);color:var(--red2);font-size:28px;margin:0;letter-spacing:.1em}
   #ring p{font-size:18px;margin:0;max-width:600px}
   #ring button{background:var(--red);border-color:var(--red);color:#fff;padding:16px 30px;font-size:17px}
   footer{padding:10px 20px;color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line)}
@@ -59,7 +74,11 @@
 </style>
 </head>
 <body>
-<header><div class="orb" id="orb"></div><div><h1>RED</h1><small>Kunal ka 24x7 saathi</small></div></header>
+<header><div class="orb" id="orb"></div><div><h1>RED</h1><small>Kunal ka 24x7 saathi</small></div><div class="clock"><div class="time" id="clockTime">--<b>:</b>--<b>:</b>--</div><div class="date" id="clockDate"></div></div></header>
+<div class="themes" id="themes">
+  <span class="empty" style="align-self:center;margin-right:4px">LOOK:</span>
+  <button data-theme="cyber">1 · Cyber</button><button data-theme="jarvis">2 · Jarvis HUD</button><button data-theme="minimal">3 · Minimal</button><button data-theme="terminal">4 · Terminal</button><button data-theme="neon">5 · Neon</button>
+</div>
 <main>
   <section>
     <div class="controls">
@@ -112,6 +131,16 @@ function roman(text){
     }).join("");
   }catch(e){ return text; }
 }
+
+/* ---------- Clock + themes ---------- */
+(function(){ const t=$("clockTime"),d=$("clockDate"); const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  function tick(){ const n=new Date(); const p=x=>String(x).padStart(2,"0"); let h=n.getHours(); const ap=h>=12?"PM":"AM"; h=h%12||12;
+    t.innerHTML=`${p(h)}<b>:</b>${p(n.getMinutes())}<b>:</b>${p(n.getSeconds())} <span style="font-size:14px;color:var(--muted)">${ap}</span>`;
+    d.textContent=`${days[n.getDay()]} · ${n.toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})} · IST`; }
+  tick(); setInterval(tick,1000); })();
+(function(){ const KEY="red.theme"; let cur="cyber"; try{ cur=localStorage.getItem(KEY)||"cyber"; }catch(e){}
+  function apply(th){ document.body.dataset.theme=th; document.querySelectorAll("#themes button").forEach(b=>b.classList.toggle("active",b.dataset.theme===th)); try{ localStorage.setItem(KEY,th); }catch(e){} }
+  document.querySelectorAll("#themes button").forEach(b=>b.onclick=()=>apply(b.dataset.theme)); apply(cur); })();
 
 /* ---------- UI helpers ---------- */
 function say(kind,text){ const d=document.createElement("div"); d.className="msg "+kind; d.textContent=text; log.appendChild(d); log.scrollTop=log.scrollHeight; while(log.children.length>400) log.removeChild(log.firstChild); }
