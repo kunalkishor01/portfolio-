@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kunal Kishor · AI evaluation and test automation</title>
-<meta name="description" content="Kunal Kishor writes the benchmark tasks and test suites that AI coding agents are graded on. 350+ approved tasks for Terminal Bench and Marlin v3. Based in Gurgaon, India.">
+<meta name="description" content="Kunal Kishor writes the benchmark tasks and test suites that AI coding agents are graded on. 350+ approved tasks for Terminal Bench and Marlin v3, and NotchBar, an open-source macOS app. Based in Gurgaon, India.">
 <meta name="author" content="Kunal Kishor">
 <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
@@ -161,6 +161,9 @@
   .bench .idx { font: 400 .78rem/1 var(--mono); color: var(--ink-3); }
   .bench h3 { font: 400 1.7rem/1.15 var(--serif); letter-spacing: -.015em; }
   .bench .n { font: 400 .78rem/1 var(--mono); color: var(--accent); white-space: nowrap; }
+  .bench .feat { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .bench .feat .idx { color: var(--accent); }
+  .bench .feat p + p { margin-top: .7rem; }
   .bench p { grid-column: 2 / -1; color: var(--ink-2); font-size: 1rem; max-width: 36rem; }
   .bench .stack { grid-column: 2 / -1; margin-top: .3rem; display: flex; gap: .4rem; flex-wrap: wrap; }
   .bench .stack span { font: 400 .72rem/1 var(--mono); color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 999px; padding: .35rem .6rem; }
@@ -252,7 +255,7 @@
     <div>
       <p class="where mono r"><span>Gurgaon, India</span><span><span class="dot" aria-hidden="true"></span>Available for work</span><span>IST <time id="ist-top">--:--</time></span></p>
       <h1 class="r" data-d="1">I write the tests that AI coding agents are <i>graded on.</i></h1>
-      <p class="lede r" data-d="2">I'm Kunal, an AI evaluation and test automation engineer. Over the past year and a half I've built <strong>350+ approved benchmark tasks</strong> for Terminal Bench and Marlin v3, each with its own Docker environment and a Python test suite that gives the same answer on every run.</p>
+      <p class="lede r" data-d="2">I'm Kunal, an AI evaluation and test automation engineer. Over the past year and a half I've built <strong>350+ approved benchmark tasks</strong> for Terminal Bench and Marlin v3, each with its own Docker environment and a Python test suite that gives the same answer on every run. On the side I built and open-sourced <a class="u" href="#work">NotchBar</a>, a macOS app.</p>
       <div class="cta r" data-d="3">
         <a class="btn solid" href="#work">See the work <span class="arr" aria-hidden="true">↓</span></a>
         <a class="btn" href="mailto:kunalkishor225@gmail.com">Email me <span class="arr" aria-hidden="true">↗</span></a>
@@ -292,7 +295,15 @@
   <section class="block" id="work" aria-labelledby="h-work">
     <div class="shead r"><span class="mono">02</span><h2 id="h-work">Selected <i>work</i></h2></div>
     <div>
-      <div class="prose"><p class="r">Nearly everything I've shipped is a benchmark task. Every task has the same three parts, and all three have to hold up for the result to mean anything.</p></div>
+      <ol class="bench" style="margin-bottom:2.5rem">
+        <li class="r feat">
+          <span class="idx">★</span><h3>NotchBar</h3><a class="n ur" href="https://github.com/kunalkishor01/NotchBar" target="_blank" rel="noopener noreferrer">github.com/kunalkishor01/NotchBar ↗</a>
+          <p>A free, open-source Dynamic Island for the MacBook notch, and the one thing here I built end to end: now playing with artwork and controls, a drag-and-drop file shelf, clipboard history, today's calendar, a Pomodoro timer, volume and brightness, system stats, and a global ⌥ Space shortcut. One dependency-free Swift file, about 2,000 lines.</p>
+          <p>The part I'm proudest of: recent macOS refuses the private MediaRemote framework to third-party apps, so play/pause state is usually guessed from audio activity. NotchBar loads a small Objective-C helper into an Apple-signed process instead and reads the real state.</p>
+          <div class="stack"><span>Swift</span><span>SwiftUI</span><span>AppKit</span><span>Objective-C</span><span>macOS 13+</span><span>MIT</span><span>v1.0 · Dec 2026</span></div>
+        </li>
+      </ol>
+      <div class="prose"><p class="r">Everything else I've shipped is a benchmark task. Every task has the same three parts, and all three have to hold up for the result to mean anything.</p></div>
       <div class="anatomy r">
         <div><div class="k"><b>instruction</b><span>task.md</span></div><p>A real Linux, systems or software-engineering problem, handed to the agent on the command line.</p></div>
         <div><div class="k"><b>environment</b><span>Dockerfile</span></div><p>A Docker image built with Linux and Bash, so the task behaves the same on any machine.</p></div>
@@ -367,7 +378,7 @@
       <div><span class="mono">Testing &amp; automation</span><ul><li>Python</li><li>pytest</li><li>Test automation</li><li>Deterministic test suites</li><li>Task validation</li><li>Flaky-test debugging</li></ul></div>
       <div><span class="mono">CI/CD &amp; DevOps</span><ul><li>Docker</li><li>GitHub Actions</li><li>CI/CD</li><li>Build automation</li><li>Make</li><li>CMake</li><li>Oracle Cloud (OCI)</li></ul></div>
       <div><span class="mono">Scripting &amp; systems</span><ul><li>Bash / Shell</li><li>Linux (Ubuntu)</li><li>macOS</li><li>SSH</li><li>Git &amp; GitHub</li><li>npm</li><li>VS Code</li><li>YAML / TOML / JSON</li></ul></div>
-      <div class="minor"><span class="mono">Also familiar with</span><ul><li>C++</li><li>Java</li></ul></div>
+      <div class="minor"><span class="mono">Also familiar with</span><ul><li>Swift / SwiftUI</li><li>Objective-C</li><li>C++</li><li>Java</li></ul></div>
       <div class="minor"><span class="mono">Languages</span><ul><li>English</li><li>Hindi</li><li>Maithili</li></ul></div>
     </div>
   </section>
