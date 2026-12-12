@@ -5,7 +5,7 @@ RED Bridge v2 — Kunal ke Mac pe chalta hai, RED (browser) ke orders maanta hai
 { "gmail_user": "...", "gmail_app_password": "xxxx xxxx xxxx xxxx", "token": "red123" }
 Update ke baad START.command dobara chalao.
 """
-import json, os, re, sys, subprocess, platform, webbrowser, smtplib, urllib.request, urllib.parse, threading, time, shlex
+import json, os, re, sys, subprocess, platform, webbrowser, smtplib, urllib.request, urllib.parse, threading, time, base64, asyncio, tempfile
 from email.mime.text import MIMEText
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
@@ -114,6 +114,21 @@ def type_text(text):
         osa(f'tell application "System Events" to keystroke "{safe}"'); return "type kar diya"
     return "type sirf Mac pe"
 
+def tts(text, voice):
+    """Microsoft neural voice via edge-tts (free). Returns base64 mp3."""
+    try:
+        import edge_tts
+    except ImportError:
+        subprocess.run([sys.executable, "-m", "pip", "install", "--user", "-q", "edge-tts"], capture_output=True)
+        import edge_tts
+    voice = voice or "hi-IN-MadhurNeural"
+    path = os.path.join(tempfile.gettempdir(), f"red_tts_{int(time.time()*1000)}.mp3")
+    async def go():
+        await edge_tts.Communicate(text, voice, rate="+5%").save(path)
+    asyncio.run(go())
+    data = open(path, "rb").read(); os.remove(path)
+    return {"audio_b64": base64.b64encode(data).decode(), "mime": "audio/mpeg"}
+
 def run(action, arg):
     a = arg or {}
     if action == "open_app":   return open_app(a.get("name"))
@@ -128,6 +143,7 @@ def run(action, arg):
     if action == "sleep":      osa('tell application "System Events" to sleep'); return "Mac sula diya"
     if action == "lock":       subprocess.run(["pmset", "displaysleepnow"]); return "screen lock kar di"
     if action == "screenshot": p = os.path.expanduser("~/Desktop/red_screenshot.png"); subprocess.run(["screencapture", "-x", p]); return f"screenshot liya: {p}"
+    if action == "tts":        return tts(a.get("text", ""), a.get("voice"))
     if action == "say":        subprocess.Popen(["say", "-v", a.get("voice", "Lekha"), a.get("text", "")]); return "bol diya"
     return f"'{action}' samajh nahi aaya"
 
@@ -140,14 +156,17 @@ class H(BaseHTTPRequestHandler):
     def do_OPTIONS(self): self.send_response(204); self._cors(); self.end_headers()
     def do_GET(self):
         self.send_response(200); self._cors(); self.send_header("Content-Type", "application/json"); self.end_headers()
-        self.wfile.write(json.dumps({"ok": True, "v": 2, "os": OS, "mail": bool(cfg().get("gmail_app_password"))}).encode())
+        try:
+            import edge_tts; has_tts = True
+        except Exception: has_tts = False
+        self.wfile.write(json.dumps({"ok": True, "v": 3, "os": OS, "mail": bool(cfg().get("gmail_app_password")), "tts": has_tts}).encode())
     def do_POST(self):
         if self.headers.get("X-Red-Token") != cfg().get("token", "red123"):
             self.send_response(403); self._cors(); self.end_headers(); return
         n = int(self.headers.get("Content-Length", 0)); data = json.loads(self.rfile.read(n) or b"{}")
         try: result = run(data.get("action"), data.get("arg"))
         except Exception as e: result = f"error: {e}"
-        print(f"[RED] {data.get('action')} {data.get('arg')} -> {result}", flush=True)
+        print(f"[RED] {data.get('action')} -> {str(result)[:80]}", flush=True)
         self.send_response(200); self._cors(); self.send_header("Content-Type", "application/json"); self.end_headers()
         self.wfile.write(json.dumps({"result": result}).encode())
     def log_message(self, *a): pass
