@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kunal Kishor · AI evaluation and test automation</title>
-<meta name="description" content="Kunal Kishor writes the benchmark tasks and test suites that AI coding agents are graded on. 350+ approved tasks for Terminal Bench and Marlin v3, and NotchBar, an open-source macOS app. Based in Gurgaon, India.">
+<meta name="description" content="Kunal Kishor writes the benchmark tasks and test suites that AI coding agents are graded on. 350+ approved tasks for Terminal Bench and Marlin v3, and two open-source macOS projects: NotchBar and ClockSaver. Based in Gurgaon, India.">
 <meta name="author" content="Kunal Kishor">
 <meta name="theme-color" content="#f4efe6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1114" media="(prefers-color-scheme: dark)">
@@ -255,7 +255,7 @@
     <div>
       <p class="where mono r"><span>Gurgaon, India</span><span><span class="dot" aria-hidden="true"></span>Available for work</span><span>IST <time id="ist-top">--:--</time></span></p>
       <h1 class="r" data-d="1">I write the tests that AI coding agents are <i>graded on.</i></h1>
-      <p class="lede r" data-d="2">I'm Kunal, an AI evaluation and test automation engineer. Over the past year and a half I've built <strong>350+ approved benchmark tasks</strong> for Terminal Bench and Marlin v3, each with its own Docker environment and a Python test suite that gives the same answer on every run. On the side I built and open-sourced <a class="u" href="#work">NotchBar</a>, a macOS app.</p>
+      <p class="lede r" data-d="2">I'm Kunal, an AI evaluation and test automation engineer. Over the past year and a half I've built <strong>350+ approved benchmark tasks</strong> for Terminal Bench and Marlin v3, each with its own Docker environment and a Python test suite that gives the same answer on every run. On the side I built and open-sourced <a class="u" href="#work">NotchBar and ClockSaver</a>, two native macOS projects.</p>
       <div class="cta r" data-d="3">
         <a class="btn solid" href="#work">See the work <span class="arr" aria-hidden="true">↓</span></a>
         <a class="btn" href="mailto:kunalkishor225@gmail.com">Email me <span class="arr" aria-hidden="true">↗</span></a>
@@ -298,9 +298,15 @@
       <ol class="bench" style="margin-bottom:2.5rem">
         <li class="r feat">
           <span class="idx">★</span><h3>NotchBar</h3><a class="n ur" href="https://github.com/kunalkishor01/NotchBar" target="_blank" rel="noopener noreferrer">github.com/kunalkishor01/NotchBar ↗</a>
-          <p>A free, open-source Dynamic Island for the MacBook notch, and the one thing here I built end to end: now playing with artwork and controls, a drag-and-drop file shelf, clipboard history, today's calendar, a Pomodoro timer, volume and brightness, system stats, and a global ⌥ Space shortcut. One dependency-free Swift file, about 2,000 lines.</p>
+          <p>A free, open-source Dynamic Island for the MacBook notch, built end to end: now playing with artwork and controls, a drag-and-drop file shelf, clipboard history, today's calendar, a Pomodoro timer, volume and brightness, system stats, and a global ⌥ Space shortcut. One dependency-free Swift file, about 2,000 lines.</p>
           <p>The part I'm proudest of: recent macOS refuses the private MediaRemote framework to third-party apps, so play/pause state is usually guessed from audio activity. NotchBar loads a small Objective-C helper into an Apple-signed process instead and reads the real state.</p>
           <div class="stack"><span>Swift</span><span>SwiftUI</span><span>AppKit</span><span>Objective-C</span><span>macOS 13+</span><span>MIT</span><span>v1.0 · Dec 2026</span></div>
+        </li>
+        <li class="r feat">
+          <span class="idx">★</span><h3>ClockSaver</h3><a class="n ur" href="https://github.com/kunalkishor01/ClockSaver" target="_blank" rel="noopener noreferrer">github.com/kunalkishor01/ClockSaver ↗</a>
+          <p>A native, open-source macOS screen saver with a bento-style digital clock, date, seconds indicator, live CPU history, memory usage, uptime and top processes. Built in Swift with AppKit, ScreenSaver and Darwin, without third-party dependencies.</p>
+          <p>It redraws every 250 ms, samples system metrics every two seconds and keeps a rolling 30-sample CPU history. The <a class="u" href="https://github.com/kunalkishor01/ClockSaver/releases/tag/v1.0.0-preview" target="_blank" rel="noopener noreferrer">v1.0.0-preview source release ↗</a> includes build and installation instructions; the macOS build has not yet been verified.</p>
+          <div class="stack"><span>Swift</span><span>AppKit</span><span>ScreenSaver</span><span>Darwin</span><span>MIT</span><span>v1.0.0-preview · Dec 2026</span></div>
         </li>
       </ol>
       <div class="prose"><p class="r">Everything else I've shipped is a benchmark task. Every task has the same three parts, and all three have to hold up for the result to mean anything.</p></div>
